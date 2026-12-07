@@ -6,7 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Survey extends Model
 {
-    protected $fillable = ['school_id', 'year', 'total_score', 'status'];
+    protected $fillable = ['school_id', 'year', 'total_score', 'status', 'validator_id', 'revision_status', 'revision_reason', 'revision_requested_at'];
+
+    protected $casts = [
+        'revision_requested_at' => 'datetime',
+    ];
 
     public function school()
     {

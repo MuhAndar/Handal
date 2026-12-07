@@ -66,6 +66,10 @@ class StudentSurveyController extends Controller
         }
 
         $questions = StudentSurveyQuestion::orderBy('order')->get();
+        if ($questions->isEmpty()) {
+            return redirect()->route('student.survey.show', $code)
+                ->with('error', 'Instrumen pertanyaan survei siswa belum tersedia. Hubungi admin.');
+        }
 
         // Siapkan aturan validasi dinamis untuk setiap pertanyaan
         $rules = [
@@ -129,40 +133,40 @@ class StudentSurveyController extends Controller
     }
 
     /**
-     * Buka atau tutup survei siswa (Akses khusus akun Sekolah).
+     * Buka atau tutup survei siswa (Akses khusus Validator / Admin).
      */
-    public function toggleStatus(Request $request)
+    public function toggleStatus(Request $request, $schoolId)
     {
         $user = Auth::user();
 
-        if (!$user || !$user->school) {
-            return back()->with('error', 'Akses ditolak.');
+        if (!$user || !in_array($user->role, ['validator', 'admin'])) {
+            return back()->with('error', 'Akses ditolak. Hanya tim validator yang dapat mengelola akses survei.');
         }
 
-        $school = $user->school;
+        $school = School::findOrFail($schoolId);
         $school->is_student_survey_open = !$school->is_student_survey_open;
         $school->save();
 
         $statusText = $school->is_student_survey_open ? 'dibuka' : 'ditutup';
 
-        return back()->with('success', "Survei literasi siswa berhasil {$statusText}.");
+        return back()->with('success', "Survei literasi siswa untuk {$school->name} berhasil {$statusText}.");
     }
 
     /**
-     * Buat ulang kode tautan survei jika dibutuhkan (Akses khusus akun Sekolah).
+     * Buat ulang kode tautan survei jika dibutuhkan (Akses khusus Validator / Admin).
      */
-    public function regenerateCode(Request $request)
+    public function regenerateCode(Request $request, $schoolId)
     {
         $user = Auth::user();
 
-        if (!$user || !$user->school) {
-            return back()->with('error', 'Akses ditolak.');
+        if (!$user || !in_array($user->role, ['validator', 'admin'])) {
+            return back()->with('error', 'Akses ditolak. Hanya tim validator yang dapat menerbitkan tautan survei.');
         }
 
-        $school = $user->school;
+        $school = School::findOrFail($schoolId);
         $school->survey_code = strtolower(\Illuminate\Support\Str::random(8));
         $school->save();
 
-        return back()->with('success', 'Tautan baru survei siswa berhasil diterbitkan.');
+        return back()->with('success', "Tautan baru survei siswa untuk {$school->name} berhasil diterbitkan.");
     }
 }

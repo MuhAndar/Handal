@@ -94,11 +94,19 @@
                 </a>
 
                 <a href="{{ route('admin.registrations.index') }}"
-                    class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all duration-200 group
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all duration-200 group mb-1
                    {{ request()->routeIs('admin.registrations.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/50' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                     <i
                         class="bi bi-person-check-fill text-lg {{ request()->routeIs('admin.registrations.*') ? 'text-white' : 'group-hover:text-blue-400' }}"></i>
                     <span>Penerbitan Akun</span>
+                </a>
+
+                <a href="{{ route('admin.users.index') }}"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all duration-200 group
+                   {{ request()->routeIs('admin.users.*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/50' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                    <i
+                        class="bi bi-people-fill text-lg {{ request()->routeIs('admin.users.*') ? 'text-white' : 'group-hover:text-blue-400' }}"></i>
+                    <span>Semua Pengguna</span>
                 </a>
 
                 <div class="px-3 mt-8 mb-3 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Manajemen

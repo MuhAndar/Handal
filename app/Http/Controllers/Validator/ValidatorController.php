@@ -23,7 +23,14 @@ class ValidatorController extends Controller
             ->latest()
             ->get();
 
-        return view('validator.dashboard', compact('registrations', 'submittedSurveys'));
+        $revisionRequests = Survey::with('school')
+            ->where('revision_status', 'pending')
+            ->latest('revision_requested_at')
+            ->get();
+
+        $schools = \App\Models\School::with('user')->orderBy('name')->get();
+
+        return view('validator.dashboard', compact('registrations', 'submittedSurveys', 'revisionRequests', 'schools'));
     }
 
     public function verifySurvey($id)
@@ -194,5 +201,33 @@ class ValidatorController extends Controller
         }
 
         return redirect()->route('validator.dashboard')->with('success', 'Pendaftaran ditolak.');
+    }
+
+    public function approveRevision($id)
+    {
+        $survey = Survey::with('school')->findOrFail($id);
+        $survey->update([
+            'status' => 'rejected',
+            'revision_status' => 'approved',
+        ]);
+
+        if ($survey->school) {
+            $survey->school->recalculateOverallScore();
+        }
+        \App\Http\Controllers\LandingController::clearLandingCache();
+
+        return redirect()->route('validator.dashboard')
+            ->with('success', "Permohonan revisi untuk {$survey->school->name} disetujui. Sekolah kini dapat mengubah dan mengumpulkan ulang jawabannya.");
+    }
+
+    public function rejectRevision($id)
+    {
+        $survey = Survey::with('school')->findOrFail($id);
+        $survey->update([
+            'revision_status' => 'rejected',
+        ]);
+
+        return redirect()->route('validator.dashboard')
+            ->with('warning', "Permohonan revisi untuk {$survey->school->name} ditolak.");
     }
 }

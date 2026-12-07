@@ -11,7 +11,7 @@
             @endif
             <div>
                 <h1 class="text-3xl font-black text-slate-800 tracking-tight">Halo, {{ Auth::user()->name }}</h1>
-                <p class="text-slate-500 font-medium">Selamat datang di panel evaluasi keamanan digital sekolah.</p>
+                <p class="text-slate-500 font-medium">Selamat datang di panel evaluasi sekolah aman digital.</p>
             </div>
         </div>
 
@@ -110,7 +110,7 @@
                 @if ($isVerified)
                     <h2 class="text-3xl font-extrabold mb-3">Hasil Asesmen</h2>
                     <p class="{{ $theme['text_accent'] }} text-lg mb-6 max-w-2xl mx-auto">
-                        Selamat! Berikut adalah predikat keamanan digital sekolah Anda berdasarkan verifikasi validator.
+                        Selamat! Berikut adalah predikat sekolah aman digital Anda berdasarkan verifikasi validator.
                     </p>
 
                     <div class="mb-6 flex justify-center">
@@ -219,21 +219,20 @@
                             Asesmen Mandiri Terverifikasi (Skor: {{ number_format($school->self_assessment_score, 1) }}) — Menunggu Kuorum Survei Siswa
                         </h4>
                         <p class="text-xs text-amber-900/90 mt-1 leading-relaxed">
-                            Nilai Asesmen Mandiri sekolah Anda (bobot 70%) telah disahkan oleh tim validator. Sesuai metodologi evaluasi HANDAL, <strong>Skor Komposit Akhir dan Peringkat Publik resmi baru akan diterbitkan setelah survei siswa mencapai minimal 10 responden</strong> (Saat ini: <strong>{{ $school->student_respondents_count }}/10 Responden</strong>). Silakan bagikan tautan atau cetak QR Code di bawah.
+                            Nilai Asesmen Mandiri sekolah Anda (bobot 70%) telah disahkan oleh tim validator. Sesuai metodologi evaluasi HANDAL, <strong>Skor Komposit Akhir dan Peringkat Publik resmi baru akan diterbitkan setelah survei siswa mencapai minimal 10 responden</strong> (Saat ini: <strong>{{ $school->student_respondents_count }}/10 Responden</strong>). Tautan &amp; QR Code survei siswa dikelola dan dibagikan oleh tim validator.
                         </p>
                     </div>
                 </div>
             </div>
         @endif
 
-        {{-- KARTU GENERATOR SURVEI SISWA (BOBOT 30%) --}}
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10 overflow-hidden"
-             x-data="{ copied: false, showQr: false }">
+        {{-- KARTU RINGKASAN SURVEI SISWA (BOBOT 30% - DIKELOLA VALIDATOR) --}}
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10 overflow-hidden">
             
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
                 <div class="flex items-start gap-4">
                     <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl flex-shrink-0 shadow-inner">
-                        <i class="bi bi-qr-code-scan"></i>
+                        <i class="bi bi-people-fill"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2 mb-1 flex-wrap">
@@ -250,26 +249,11 @@
                                 </span>
                             @endif
                         </div>
-                        <h3 class="text-xl font-bold text-slate-800">Tautan & QR Code Survei Siswa</h3>
+                        <h3 class="text-xl font-bold text-slate-800">Status &amp; Rekapitulasi Survei Siswa</h3>
                         <p class="text-slate-500 text-sm mt-0.5">
-                            Bagikan tautan atau tampilkan QR Code kuesioner skala Likert untuk diisi oleh siswa sekolah Anda.
+                            Tautan kuesioner dan QR Code survei siswa diterbitkan serta dikelola oleh Tim Validator.
                         </p>
                     </div>
-                </div>
-
-                {{-- TOMBOL KONTROL STATUS --}}
-                <div class="flex items-center gap-3">
-                    <form action="{{ route('school.student.survey.toggle') }}" method="POST">
-                        @csrf
-                        <button type="submit"
-                            class="px-5 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center gap-2 shadow-sm
-                            {{ $school->is_student_survey_open
-                                ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
-                                : 'bg-emerald-600 text-white hover:bg-emerald-700' }}">
-                            <i class="bi {{ $school->is_student_survey_open ? 'bi-pause-circle' : 'bi-play-circle-fill' }}"></i>
-                            {{ $school->is_student_survey_open ? 'Tutup Akses Survei' : 'Buka Akses Survei' }}
-                        </button>
-                    </form>
                 </div>
             </div>
 
@@ -327,68 +311,6 @@
                 </div>
             </div>
 
-            {{-- BOX LINK & QR CODE GENERATOR --}}
-            <div class="pt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                <div class="md:col-span-2 space-y-3">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Tautan Publik Kuesioner Siswa:
-                    </label>
-                    <div class="flex items-center gap-2">
-                        <input type="text" readonly
-                            id="surveyUrlInput"
-                            value="{{ route('student.survey.show', $school->survey_code) }}"
-                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-mono text-slate-700 selection:bg-indigo-500 selection:text-white">
-                        
-                        <button type="button"
-                            @click="navigator.clipboard.writeText('{{ route('student.survey.show', $school->survey_code) }}'); copied = true; setTimeout(() => copied = false, 2500)"
-                            class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-sm flex-shrink-0">
-                            <i class="bi" :class="copied ? 'bi-check2' : 'bi-clipboard'"></i>
-                            <span x-text="copied ? 'Tersalin!' : 'Salin Tautan'"></span>
-                        </button>
-                    </div>
-
-                    <div class="flex items-center gap-3 pt-1 flex-wrap">
-                        <button type="button" @click="showQr = !showQr"
-                            class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 transition-colors">
-                            <i class="bi bi-qr-code"></i>
-                            <span x-text="showQr ? 'Sembunyikan QR Code' : 'Tampilkan / Cetak QR Code'"></span>
-                        </button>
-
-                        <span class="text-slate-300">&bull;</span>
-                        <a href="{{ route('student.survey.show', $school->survey_code) }}" target="_blank"
-                            class="text-xs font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1">
-                            <i class="bi bi-box-arrow-up-right"></i> Buka Kuesioner di Tab Baru
-                        </a>
-                    </div>
-                </div>
-
-                {{-- QR CODE DISPLAY --}}
-                <div class="flex flex-col items-center justify-center p-4 bg-slate-50 rounded-2xl border border-slate-100"
-                     x-show="showQr" x-transition>
-                    <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 mb-2.5">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ urlencode(route('student.survey.show', $school->survey_code)) }}"
-                             alt="QR Code Survei Siswa" class="w-36 h-36 object-contain">
-                    </div>
-                    
-                    <div class="flex items-center gap-2 mb-2">
-                        <button type="button"
-                            onclick="downloadQrCode('https://api.qrserver.com/v1/create-qr-code/?size=800x800&data={{ urlencode(route('student.survey.show', $school->survey_code)) }}', 'qrcode-survei-{{ $school->npsn ?? $school->survey_code }}.png')"
-                            class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all hover:-translate-y-0.5">
-                            <i class="bi bi-download"></i> Unduh Gambar QR (.PNG)
-                        </button>
-
-                        <button type="button"
-                            onclick="printQrCode('https://api.qrserver.com/v1/create-qr-code/?size=600x600&data={{ urlencode(route('student.survey.show', $school->survey_code)) }}', '{{ addslashes($school->name) }}', '{{ route('student.survey.show', $school->survey_code) }}')"
-                            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 flex items-center gap-1.5 shadow-xs transition-all">
-                            <i class="bi bi-printer"></i> Cetak
-                        </button>
-                    </div>
-
-                    <span class="text-[11px] font-bold text-slate-600 text-center">Scan untuk Mengisi Kuesioner Siswa</span>
-                    <span class="text-[10px] text-slate-400 text-center">Cocok diunduh untuk dibagikan via grup WhatsApp atau dicetak di mading</span>
-                </div>
-            </div>
-
         </div>
 
         {{-- TABEL RIWAYAT EVALUASI --}}
@@ -400,7 +322,7 @@
                     <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
                         <i class="bi bi-clock-history text-blue-600"></i> Riwayat Evaluasi
                     </h3>
-                    <p class="text-slate-500 text-sm mt-1">Rekam jejak asesmen keamanan digital sekolah.</p>
+                    <p class="text-slate-500 text-sm mt-1">Rekam jejak asesmen sekolah aman digital.</p>
                 </div>
                 <div class="bg-slate-50 px-4 py-2 rounded-xl text-xs font-bold text-slate-500 border border-slate-200">
                     Total: <span class="text-slate-800">{{ $historySurveys->count() }}</span> Data
@@ -565,62 +487,4 @@
         </div>
 
     </div>
-
-    <script>
-        function downloadQrCode(url, filename) {
-            fetch(url)
-                .then(res => res.blob())
-                .then(blob => {
-                    const blobUrl = window.URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.style.display = 'none';
-                    a.href = blobUrl;
-                    a.download = filename;
-                    document.body.appendChild(a);
-                    a.click();
-                    window.URL.revokeObjectURL(blobUrl);
-                    document.body.removeChild(a);
-                })
-                .catch(() => {
-                    window.open(url, '_blank');
-                });
-        }
-
-        function printQrCode(qrUrl, schoolName, surveyUrl) {
-            const printWindow = window.open('', '', 'width=700,height=800');
-            printWindow.document.write(`
-                <html>
-                    <head>
-                        <title>Cetak QR Code Survei - ${schoolName}</title>
-                        <style>
-                            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding: 40px; color: #1e293b; background: #fff; }
-                            .card { border: 2px solid #e2e8f0; border-radius: 24px; padding: 36px; max-width: 460px; margin: 0 auto; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-                            h2 { margin: 0 0 6px 0; color: #1e3a8a; font-size: 22px; font-weight: 800; }
-                            .badge { display: inline-block; background: #eff6ff; color: #2563eb; padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 18px; border: 1px solid #bfdbfe; }
-                            img { width: 250px; height: 250px; margin: 15px auto; display: block; }
-                            .instruction { font-size: 13px; color: #475569; margin-top: 18px; line-height: 1.6; font-weight: 500; }
-                            .url { font-family: monospace; font-size: 12px; background: #f8fafc; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 15px; word-break: break-all; color: #334155; font-weight: 600; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="card">
-                            <div class="badge">PLATFORM HANDAL BBLSDM KOMDIGI</div>
-                            <h2>${schoolName}</h2>
-                            <p style="font-size: 13px; color: #64748b; margin: 0 0 10px 0;">Kuesioner Partisipasi Siswa</p>
-                            <img src="${qrUrl}" alt="QR Code Survei Siswa" />
-                            <p class="instruction">Buka kamera smartphone Anda dan pindai (scan) QR Code di atas untuk mengisi survei kesiapan & keamanan digital sekolah.</p>
-                            <div class="url">${surveyUrl}</div>
-                        </div>
-                        <script>
-                            window.onload = function() {
-                                window.print();
-                                setTimeout(() => window.close(), 500);
-                            };
-                        <\/script>
-                    </body>
-                </html>
-            `);
-            printWindow.document.close();
-        }
-    </script>
 @endsection

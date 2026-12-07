@@ -141,7 +141,7 @@
                                                     value="{{ $option->id }}" 
                                                     onchange="handleOptionSelected({{ $question->id }}, {{ $loop->parent->iteration }}, {{ $hasNote ? 'true' : 'false' }})"
                                                     class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-slate-300"
-                                                    {{ $isChosen ? 'checked' : '' }} required>
+                                                    {{ $isChosen ? 'checked' : '' }}>
                                             </div>
 
                                             <div class="ml-3 flex-1 flex justify-between items-start gap-3">
@@ -165,28 +165,57 @@
                         @endforelse
                     </div>
 
-                    {{-- TOMBOL NAVIGASI BAWAH (HANYA SEBELUMNYA & LANJUT, TOMBOL KUMPUL CUKUP DI KANAN) --}}
+                    {{-- TOMBOL NAVIGASI BAWAH --}}
                     <div class="mt-10 flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 border-t border-slate-200">
-                        @if ($currentStep > 1)
-                            <button type="button" onclick="jumpToCategory({{ $currentStep - 1 }})"
-                                class="w-full sm:w-auto text-slate-600 font-bold hover:text-slate-900 px-6 py-3 rounded-xl hover:bg-slate-100 transition-colors inline-flex items-center justify-center">
-                                <i class="bi bi-arrow-left mr-2"></i> Kategori Sebelumnya
+                        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                            @if ($currentStep > 1)
+                                <button type="button" onclick="jumpToCategory({{ $currentStep - 1 }})"
+                                    class="flex-1 sm:flex-none text-slate-600 font-bold hover:text-slate-900 px-5 py-3 rounded-xl hover:bg-slate-100 border border-slate-200 transition-colors inline-flex items-center justify-center">
+                                    <i class="bi bi-arrow-left mr-2"></i> Kategori Sebelumnya
+                                </button>
+                            @endif
+
+                            <button type="button" onclick="saveDraftAndExit()"
+                                class="flex-1 sm:flex-none bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 font-bold px-5 py-3 rounded-xl transition-colors inline-flex items-center justify-center gap-2">
+                                <i class="bi bi-save2-fill"></i> Simpan Draft &amp; Kembali
+                            </button>
+                        </div>
+
+                        @if ($currentStep == $totalSteps)
+                            <button type="button" onclick="directSubmitSurvey()"
+                                class="w-full sm:w-auto bg-emerald-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-emerald-500/20 hover:bg-emerald-700 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2">
+                                <i class="bi bi-check2-circle text-lg"></i> Kumpulkan Asesmen Akhir
                             </button>
                         @else
-                            <div></div>
+                            <button type="submit"
+                                class="w-full sm:w-auto bg-blue-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-blue-700 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center">
+                                Simpan &amp; Lanjut Kategori
+                                <i class="bi bi-arrow-right ml-2"></i>
+                            </button>
                         @endif
-
-                        <button type="submit"
-                            class="w-full sm:w-auto bg-blue-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-blue-700 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center">
-                            {{ $currentStep == $totalSteps ? 'Simpan Kategori Terakhir' : 'Simpan & Lanjut Kategori' }}
-                            <i class="bi bi-arrow-right ml-2"></i>
-                        </button>
                     </div>
                 </form>
             </div>
 
             {{-- KOLOM KANAN: FLOATING STICKY QUESTION JUMP-NAVIGATOR (4 COLUMNS) --}}
-            <div class="lg:col-span-4 sticky top-24 space-y-6">
+            <div class="lg:col-span-4 sticky top-24 space-y-5">
+
+                {{-- BANNER INDIKATOR KATEGORI AKTIF SAAT INI --}}
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-2xl p-4 shadow-md border border-blue-500/40">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-100 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                            Sedang Mengisi Kategori {{ $currentStep }}/{{ $totalSteps }}
+                        </span>
+                        <button type="button" onclick="saveDraftAndExit()"
+                            class="text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg transition-colors">
+                            <i class="bi bi-save2 mr-1"></i> Simpan Draft
+                        </button>
+                    </div>
+                    <h3 class="text-sm font-black leading-snug text-white">
+                        {{ $category->name }}
+                    </h3>
+                </div>
 
                 {{-- KARTU 1: PETA NOMOR SOAL KATEGORI INI --}}
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-md p-5 sm:p-6">
@@ -261,7 +290,7 @@
                         <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                             <div>
                                 <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
-                                    <i class="bi bi-layers-fill text-indigo-600"></i> Semua Kategori Asesmen
+                                    <i class="bi bi-layers-fill text-indigo-600"></i> Semua Kategori Penilaian
                                 </h3>
                                 <p class="text-xs text-slate-500 mt-0.5">Klik kategori untuk berpindah langsung</p>
                             </div>
@@ -435,10 +464,43 @@
             }
         }
 
-        // Lompat langsung ke kategori lain (auto-save isian yang sudah dipilih saat ini)
-        function jumpToCategory(targetStep) {
+        // Simpan progres sebagai draft dan kembali ke dashboard
+        function saveDraftAndExit() {
             triggerLoadingIndicator();
             const form = document.getElementById('surveyStepForm');
+            const actionField = document.getElementById('actionField');
+            actionField.value = 'save_draft';
+            form.querySelectorAll('input[type="radio"]').forEach(r => r.removeAttribute('required'));
+            form.submit();
+        }
+
+        // Lompat langsung ke kategori lain (peringatan jika ada soal belum diisi di kategori saat ini, lalu auto-save)
+        async function jumpToCategory(targetStep) {
+            const form = document.getElementById('surveyStepForm');
+            const totalInCategory = {{ $questions->count() }};
+            const checkedInCategory = form.querySelectorAll('input[type="radio"]:checked').length;
+
+            if (checkedInCategory < totalInCategory) {
+                const unanswered = totalInCategory - checkedInCategory;
+                let proceed = true;
+                const msg = `Anda sedang mengisi kategori "{{ addslashes($category->name) }}" dan masih ada ${unanswered} pertanyaan yang belum dijawab. Jawaban yang sudah dipilih akan disimpan otomatis sebagai draft. Pindah ke kategori lain?`;
+
+                if (typeof window.handalConfirm === 'function') {
+                    proceed = await window.handalConfirm({
+                        title: 'Pindah Kategori Penilaian?',
+                        message: msg,
+                        confirmText: 'Ya, Simpan Draft & Pindah',
+                        cancelText: 'Tetap di Kategori Ini',
+                        type: 'warning'
+                    });
+                } else {
+                    proceed = window.confirm(msg);
+                }
+
+                if (!proceed) return;
+            }
+
+            triggerLoadingIndicator();
             const jumpField = document.getElementById('jumpToStepField');
             jumpField.value = targetStep;
 
@@ -446,20 +508,20 @@
             form.submit();
         }
 
-        // Pengumpulan Langsung Seluruh Asesmen (HANYA DARI TOMBOL KANAN)
+        // Pengumpulan Langsung Seluruh Asesmen dengan Popup Peringatan Konfirmasi
         async function directSubmitSurvey() {
             let confirmed = false;
 
             if (typeof window.handalConfirm === 'function') {
                 confirmed = await window.handalConfirm({
-                    title: 'Kumpulkan Seluruh Asesmen?',
-                    message: 'Pastikan seluruh jawaban dan revisi indikator sudah Anda lengkapi. Asesmen yang dikumpulkan akan langsung masuk ke antrean verifikasi tim validator.',
+                    title: 'Peringatan Pengumpulan Asesmen',
+                    message: 'Apakah Anda yakin ingin mengumpulkan seluruh asesmen sekarang? Pastikan semua jawaban dan revisi sudah benar karena data akan dikunci dan masuk ke antrean verifikasi tim validator.',
                     confirmText: 'Ya, Kumpulkan Sekarang',
                     cancelText: 'Periksa Kembali',
-                    type: 'info'
+                    type: 'warning'
                 });
             } else {
-                confirmed = window.confirm("Kumpulkan Seluruh Asesmen?\n\nPastikan seluruh jawaban dan revisi indikator sudah Anda lengkapi. Asesmen yang dikumpulkan akan langsung masuk ke antrean verifikasi tim validator.");
+                confirmed = window.confirm("Peringatan Pengumpulan Asesmen\n\nApakah Anda yakin ingin mengumpulkan seluruh asesmen sekarang? Data akan dikunci dan masuk ke antrean verifikasi tim validator.");
             }
 
             if (confirmed) {

@@ -121,13 +121,8 @@
                                             class="block mb-2 text-xs font-bold text-slate-500 uppercase tracking-wider">Jenjang
                                             <span class="text-rose-500">*</span></label>
                                         <div class="relative group">
-                                            <div
-                                                class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                                <i
-                                                    class="bi bi-layers text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
-                                            </div>
                                             <select name="jenjang"
-                                                class="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none appearance-none cursor-pointer font-medium text-slate-700"
+                                                class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none appearance-none cursor-pointer font-medium text-slate-700"
                                                 required>
                                                 <option value="" disabled {{ old('jenjang') ? '' : 'selected' }}>Pilih Jenjang Sekolah</option>
                                                 

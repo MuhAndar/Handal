@@ -1,7 +1,36 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10" x-data="{ showPreviousAnswers: false, showRevisionModal: false }">
+
+        {{-- FLASH MESSAGES --}}
+        @if (session('success'))
+            <div class="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-start gap-3">
+                <i class="bi bi-check-circle-fill text-emerald-600 text-lg mt-0.5"></i>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+        @if (session('warning'))
+            <div class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold flex items-start gap-3">
+                <i class="bi bi-exclamation-triangle-fill text-amber-600 text-lg mt-0.5"></i>
+                <span>{{ session('warning') }}</span>
+            </div>
+        @endif
+        @if (session('error'))
+            <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-start gap-3">
+                <i class="bi bi-x-circle-fill text-rose-600 text-lg mt-0.5"></i>
+                <span>{{ session('error') }}</span>
+            </div>
+        @endif
+        @if ($errors->any())
+            <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+                <ul class="list-disc list-inside space-y-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         {{-- 1. HEADER --}}
         <div class="text-center mb-12 relative">
@@ -16,7 +45,7 @@
                 </div>
             </div>
 
-            <h1 class="text-4xl font-black text-slate-800 tracking-tight mb-2">Laporan Hasil Asesmen</h1>
+            <h1 class="text-4xl font-black text-slate-800 tracking-tight mb-2">Skor Periode {{ $survey->year ?? date('Y') }}</h1>
 
             <p class="text-slate-500 font-medium text-lg">
                 Periode Evaluasi Tahun
@@ -124,8 +153,7 @@
                 
                 {{-- Bagian Kiri: Skor --}}
                 <div>
-                    <h2 class="{{ $theme['text_sub'] }} text-xs font-bold uppercase tracking-widest mb-1">Total Skor
-                        Keamanan</h2>
+                    <h2 class="{{ $theme['text_sub'] }} text-xs font-bold uppercase tracking-widest mb-1">Skor Penilaian Mandiri</h2>
 
                     <div class="flex items-baseline justify-center md:justify-start {{ $theme['text_main'] }}">
                         <span class="text-7xl font-black tracking-tighter drop-shadow-md">
@@ -187,16 +215,65 @@
             </div>
         </div>
 
-        {{-- 3. DETAIL JAWABAN --}}
-        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mt-8">
+        {{-- 3. PANEL AKSI: LIHAT JAWABAN SEBELUMNYA & AJUKAN REVISI --}}
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="button" @click="showPreviousAnswers = !showPreviousAnswers"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-sm
+                    bg-blue-600 hover:bg-blue-700 text-white">
+                    <i class="bi" :class="showPreviousAnswers ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+                    <span x-text="showPreviousAnswers ? 'Sembunyikan Jawaban Sebelumnya' : 'Lihat Jawaban Sebelumnya (Mode Baca)'"></span>
+                </button>
+
+                @if (in_array($status, ['submitted', 'verified', 'approved']))
+                    @if (($survey->revision_status ?? 'none') === 'pending')
+                        <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                            <i class="bi bi-hourglass-split animate-spin"></i>
+                            Permintaan Revisi Menunggu Persetujuan Validator
+                        </span>
+                    @else
+                        <button type="button" @click="showRevisionModal = true"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-all">
+                            <i class="bi bi-pencil-square"></i> Ajukan Revisi
+                        </button>
+                    @endif
+                @endif
+            </div>
+
+            <a href="{{ route('school.dashboard') }}"
+                class="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors flex items-center gap-1">
+                <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
+            </a>
+        </div>
+
+        @if (($survey->revision_status ?? 'none') === 'pending')
+            <div class="mt-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-900 text-xs flex items-start gap-3">
+                <i class="bi bi-info-circle-fill text-amber-600 text-base mt-0.5 flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold">Permohonan Revisi Sedang Ditinjau Tim Validator</p>
+                    <p class="mt-0.5 text-amber-800">Alasan: "{{ $survey->revision_reason }}"</p>
+                    <p class="mt-1 text-amber-700">Proses pengajuan revisi ini memerlukan waktu dan akan divalidasi oleh tim validator sebelum formulir dibuka kembali.</p>
+                </div>
+            </div>
+        @elseif (($survey->revision_status ?? 'none') === 'rejected')
+            <div class="mt-4 p-4 rounded-2xl bg-rose-50/80 border border-rose-200 text-rose-900 text-xs flex items-start gap-3">
+                <i class="bi bi-x-circle-fill text-rose-600 text-base mt-0.5 flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold">Permohonan Revisi Sebelumnya Ditolak oleh Validator</p>
+                    <p class="mt-0.5 text-rose-800">Anda dapat mengajukan ulang permohonan revisi dengan alasan yang lebih jelas jika diperlukan.</p>
+                </div>
+            </div>
+        @endif
+
+        {{-- 4. DETAIL JAWABAN (MODE BACA / VIEW MODE) --}}
+        <div x-show="showPreviousAnswers" x-transition
+            class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mt-6">
             <div class="px-8 py-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50/50">
                 <h3 class="font-bold text-slate-800 flex items-center gap-2">
-                    <i class="bi bi-list-check text-blue-600 text-lg"></i> Rincian Jawaban
+                    <i class="bi bi-list-check text-blue-600 text-lg"></i> Rincian Jawaban Sebelumnya
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-600 text-[11px] font-bold uppercase tracking-wider">Mode Baca</span>
                 </h3>
-                <a href="{{ route('school.dashboard') }}"
-                    class="text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors flex items-center gap-1">
-                    <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
-                </a>
+                <span class="text-xs font-semibold text-slate-500">Total: {{ $survey->answers->count() }} Jawaban</span>
             </div>
 
             <div class="divide-y divide-slate-100">
@@ -207,13 +284,20 @@
                                 class="flex-shrink-0 w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center font-bold text-xs">
                                 {{ $loop->iteration }}
                             </span>
-                            <p class="font-bold text-slate-800 text-base leading-relaxed pt-1">
-                                {{ $answer->question->question_text }}
-                            </p>
+                            <div>
+                                @if ($answer->question && $answer->question->category)
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded mb-1">
+                                        {{ $answer->question->category->name }}
+                                    </span>
+                                @endif
+                                <p class="font-bold text-slate-800 text-base leading-relaxed">
+                                    {{ $answer->question->question_text ?? 'Pertanyaan tidak ditemukan' }}
+                                </p>
+                            </div>
                         </div>
                         <div class="ml-12">
                             @php
-                                $selectedOption = $answer->question->options
+                                $selectedOption = $answer->question?->options
                                     ->where('id', $answer->answer_value)
                                     ->first();
                             @endphp
@@ -225,7 +309,7 @@
                                         <i class="bi bi-check text-white text-sm"></i>
                                     </div>
                                     <span class="font-bold text-sm">
-                                        {{ $selectedOption ? $selectedOption->option_text : 'Jawaban tidak ditemukan' }}
+                                        {{ $selectedOption ? $selectedOption->option_text . ' (' . $selectedOption->score_value . ' Poin)' : 'Jawaban tidak ditemukan' }}
                                     </span>
                                 </div>
                                 @if ($answer->validator_note)
@@ -249,6 +333,63 @@
                 @endforelse
             </div>
         </div>
+
+        {{-- MODAL PERMOHONAN REVISI --}}
+        @if (in_array($status, ['submitted', 'verified', 'approved']) && ($survey->revision_status ?? 'none') !== 'pending')
+            <div x-show="showRevisionModal" x-transition.opacity
+                class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
+                style="display: none;">
+                <div @click.away="showRevisionModal = false"
+                    class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-black text-slate-800">Ajukan Permohonan Revisi</h3>
+                                <p class="text-xs text-slate-500">Periode Evaluasi Tahun {{ $survey->year ?? date('Y') }}</p>
+                            </div>
+                        </div>
+                        <button type="button" @click="showRevisionModal = false"
+                            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+                            <i class="bi bi-x-lg text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-2.5">
+                        <i class="bi bi-clock-history text-amber-600 text-base mt-0.5 flex-shrink-0"></i>
+                        <div>
+                            <strong class="block mb-0.5">Informasi Penting:</strong>
+                            Proses permohonan revisi ini <strong>memerlukan waktu dan akan divalidasi terlebih dahulu oleh tim validator</strong>. Jika disetujui, Anda dapat mengubah dan mengumpulkan ulang jawaban asesmen Anda.
+                        </div>
+                    </div>
+
+                    <form action="{{ route('school.survey.request_revision', $survey->id) }}" method="POST" class="space-y-4">
+                        @csrf
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                                Alasan Pengajuan Revisi <span class="text-rose-500">*</span>
+                            </label>
+                            <textarea name="revision_reason" rows="4" required
+                                placeholder="Jelaskan bagian atau indikator mana yang perlu direvisi dan alasannya..."
+                                class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2 pt-2">
+                            <button type="button" @click="showRevisionModal = false"
+                                class="px-5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-xs border border-slate-200 transition-colors">
+                                Batal
+                            </button>
+                            <button type="submit"
+                                class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 transition-all inline-flex items-center gap-1.5">
+                                <i class="bi bi-send-fill"></i> Kirim Permohonan Revisi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endif
 
     </div>
 @endsection

@@ -48,6 +48,10 @@ class SurveyController extends Controller
         }
 
         $categories = SurveyCategory::with('questions')->orderBy('id')->get();
+        if ($categories->isEmpty()) {
+            return redirect()->route('school.dashboard')
+                ->with('error', 'Instrumen pertanyaan asesmen mandiri belum tersedia. Hubungi admin.');
+        }
         if ($stepNumber < 1 || $stepNumber > $categories->count()) {
             return redirect()->route('school.dashboard');
         }
@@ -112,7 +116,13 @@ class SurveyController extends Controller
             }
         }
 
-        // 3. Logika Navigasi & Pengumpulan Langsung
+        // 3. Logika Simpan Draft & Kembali ke Dashboard
+        if ($request->input('action') === 'save_draft') {
+            return redirect()->route('school.dashboard')
+                ->with('success', 'Progres asesmen berhasil disimpan sebagai draft. Anda dapat melanjutkannya kapan saja.');
+        }
+
+        // 4. Logika Navigasi & Pengumpulan Langsung
         if ($request->input('action') === 'submit_final' || $request->has('submit_final')) {
             $totalQuestionsCount = \App\Models\SurveyQuestion::count();
             $answeredCount = SurveyAnswer::where('survey_id', $survey->id)
@@ -144,6 +154,17 @@ class SurveyController extends Controller
         if ($stepNumber < $totalSteps) {
             return redirect()->route('school.survey.step', $stepNumber + 1);
         } else {
+            $totalQuestionsCount = \App\Models\SurveyQuestion::count();
+            $answeredCount = SurveyAnswer::where('survey_id', $survey->id)
+                ->whereNotNull('answer_value')
+                ->count();
+
+            if ($answeredCount < $totalQuestionsCount) {
+                $unansweredCount = $totalQuestionsCount - $answeredCount;
+                return redirect()->route('school.survey.step', $stepNumber)
+                    ->with('error', "Belum dapat mengumpulkan: Masih ada {$unansweredCount} pertanyaan yang belum Anda jawab. Silakan lengkapi seluruh kategori atau gunakan tombol Simpan Draft.");
+            }
+
             $this->calculateFinalScore($survey);
             return redirect()->route('school.dashboard')
                 ->with('success', 'Asesmen berhasil disubmit! Menunggu verifikasi dari tim validator.');
@@ -182,7 +203,8 @@ class SurveyController extends Controller
 
         $survey->update([
             'total_score' => $selfScore,
-            'status' => 'submitted'
+            'status' => 'submitted',
+            'revision_status' => 'none',
         ]);
 
         if ($survey->school) {
@@ -203,11 +225,46 @@ class SurveyController extends Controller
         }
 
         // KODE FINAL: Wajib filter dengan ID Sekolah yang sedang login
-        $survey = Survey::with(['answers.question.options'])
+        $survey = Survey::with(['answers.question.options', 'answers.question.category'])
             ->where('school_id', $user->school->id) 
             ->where('id', $id) 
             ->firstOrFail();
 
         return view('school.survey.result', compact('survey'));
+    }
+
+    // 6. Ajukan Permohonan Revisi Jawaban ke Validator
+    public function requestRevision(Request $request, $id)
+    {
+        $user = Auth::user();
+        if (!$user->school) {
+            return redirect()->route('school.dashboard')->with('error', 'Profil sekolah tidak ditemukan.');
+        }
+
+        $survey = Survey::where('school_id', $user->school->id)
+            ->where('id', $id)
+            ->firstOrFail();
+
+        if (!in_array($survey->status, ['submitted', 'verified', 'approved'])) {
+            return back()->with('error', 'Permohonan revisi hanya dapat diajukan untuk asesmen yang sudah dikumpulkan atau diverifikasi.');
+        }
+
+        if ($survey->revision_status === 'pending') {
+            return back()->with('warning', 'Permohonan revisi Anda sedang dalam antrean peninjauan tim validator.');
+        }
+
+        $request->validate([
+            'revision_reason' => 'required|string|max:1000',
+        ], [
+            'revision_reason.required' => 'Mohon tuliskan alasan pengajuan revisi Anda.',
+        ]);
+
+        $survey->update([
+            'revision_status' => 'pending',
+            'revision_reason' => trim($request->revision_reason),
+            'revision_requested_at' => now(),
+        ]);
+
+        return back()->with('success', 'Permohonan revisi berhasil dikirim ke tim validator. Proses ini memerlukan waktu dan akan divalidasi terlebih dahulu oleh tim validator.');
     }
 }

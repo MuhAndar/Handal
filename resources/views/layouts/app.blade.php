@@ -94,19 +94,17 @@
                         Beranda
                     </a>
 
-                    <a href="{{ route('speed.coding') }}"
-                        class="px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-200 flex items-center gap-1.5
-                        @if(request()->routeIs('speed.coding'))
-                            bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black shadow-lg shadow-amber-500/25 scale-[1.02]
-                        @else
-                            {{ $isDarkNavbar ? 'text-amber-300 hover:text-white hover:bg-slate-800/80' : 'text-amber-200 hover:text-white hover:bg-white/10' }}
-                        @endif">
-                        <i class="bi bi-lightning-charge-fill {{ request()->routeIs('speed.coding') ? 'text-slate-950' : 'text-amber-300' }}"></i>
-                        <span>Speed Coding</span>
-                        <span class="px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-full {{ request()->routeIs('speed.coding') ? 'bg-slate-950 text-amber-300' : 'bg-amber-400 text-blue-950' }}">
-                            Kompetisi
-                        </span>
-                    </a>
+                    @if (request()->routeIs('landing'))
+                        <a href="{{ route('speed.coding') }}" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-200 flex items-center gap-1.5
+                            {{ $isDarkNavbar ? 'text-amber-300 hover:text-white hover:bg-slate-800/80' : 'text-amber-200 hover:text-white hover:bg-white/10' }}">
+                            <i class="bi bi-lightning-charge-fill text-amber-300"></i>
+                            <span>Speed Coding</span>
+                            <span class="px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-full bg-amber-400 text-blue-950">
+                                Kompetisi
+                            </span>
+                        </a>
+                    @endif
 
                     <a href="{{ route('ranking.page') }}"
                         class="px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-200
@@ -211,21 +209,19 @@
                         @endif">
                         <i class="bi bi-house-door-fill mr-2 {{ $isDarkNavbar ? 'text-slate-400' : 'text-blue-200' }}"></i> Beranda
                     </a>
-                    <a href="{{ route('speed.coding') }}"
-                        class="flex items-center justify-between px-4 py-2.5 rounded-xl font-semibold transition-colors
-                        @if(request()->routeIs('speed.coding'))
-                            bg-amber-400 text-slate-950 font-black
-                        @else
-                            {{ $isDarkNavbar ? 'text-slate-300 hover:bg-slate-800/80' : 'text-white hover:bg-blue-800/60' }}
-                        @endif">
-                        <span>
-                            <i class="bi bi-lightning-charge-fill mr-2 {{ request()->routeIs('speed.coding') ? 'text-slate-950' : 'text-amber-300' }}"></i>
-                            Kompetisi Speed Coding
-                        </span>
-                        <span class="px-2 py-0.5 text-[9px] font-black uppercase rounded-full {{ request()->routeIs('speed.coding') ? 'bg-slate-950 text-amber-300' : 'bg-amber-400 text-blue-950' }}">
-                            Kompetisi
-                        </span>
-                    </a>
+                    @if (request()->routeIs('landing'))
+                        <a href="{{ route('speed.coding') }}" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-between px-4 py-2.5 rounded-xl font-semibold transition-colors
+                            {{ $isDarkNavbar ? 'text-slate-300 hover:bg-slate-800/80' : 'text-white hover:bg-blue-800/60' }}">
+                            <span>
+                                <i class="bi bi-lightning-charge-fill mr-2 text-amber-300"></i>
+                                Kompetisi Speed Coding
+                            </span>
+                            <span class="px-2 py-0.5 text-[9px] font-black uppercase rounded-full bg-amber-400 text-blue-950">
+                                Kompetisi
+                            </span>
+                        </a>
+                    @endif
                     <a href="{{ route('ranking.page') }}"
                         class="block px-4 py-2.5 rounded-xl font-semibold transition-colors
                         @if(request()->routeIs('ranking.page'))

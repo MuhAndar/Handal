@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\RegistrationController;
 use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\SpeedCodingAdminController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Validator\ValidatorController;
 use App\Http\Controllers\School\DashboardController;
 use App\Http\Controllers\School\SurveyController;
@@ -53,15 +54,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/survey/step/{step}', [SurveyController::class, 'step'])->name('survey.step');
         Route::post('/survey/process/{step}', [SurveyController::class, 'process'])->name('survey.process');
         Route::get('/survey/result/{id}', [SurveyController::class, 'result'])->name('survey.result');
+        Route::post('/survey/result/{id}/request-revision', [SurveyController::class, 'requestRevision'])->name('survey.request_revision');
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
         Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
         Route::post('/profile/switch-photo', [ProfileController::class, 'switchPhoto'])->name('profile.switch_photo');
         Route::delete('/profile/delete-photo', [ProfileController::class, 'deletePhoto'])->name('profile.delete_photo');
-
-        // Kontrol Survei Siswa (Buka/Tutup & Generate Ulang Tautan)
-        Route::post('/survey-siswa/toggle', [StudentSurveyController::class, 'toggleStatus'])->name('student.survey.toggle');
-        Route::post('/survey-siswa/regenerate', [StudentSurveyController::class, 'regenerateCode'])->name('student.survey.regenerate');
     });
 
     Route::middleware(['role:validator'])->prefix('validator')->name('validator.')->group(function () {
@@ -72,11 +70,19 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/survey/verify/{id}', [ValidatorController::class, 'verifySurvey'])->name('survey.verify');
         Route::post('/survey/verify/{id}', [ValidatorController::class, 'storeVerification'])->name('survey.store');
+        Route::post('/survey/revision/{id}/approve', [ValidatorController::class, 'approveRevision'])->name('survey.revision.approve');
+        Route::post('/survey/revision/{id}/reject', [ValidatorController::class, 'rejectRevision'])->name('survey.revision.reject');
+
+        // Kontrol Survei Siswa oleh Validator (Buka/Tutup & Generate Ulang Tautan)
+        Route::post('/student-survey/{school}/toggle', [StudentSurveyController::class, 'toggleStatus'])->name('student.survey.toggle');
+        Route::post('/student-survey/{school}/regenerate', [StudentSurveyController::class, 'regenerateCode'])->name('student.survey.regenerate');
     });
 
     Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardAdminController::class, 'index'])
             ->name('dashboard');
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users.index');
         Route::get('/registrations-verified', [RegistrationController::class, 'index'])
             ->name('registrations.index');
 
