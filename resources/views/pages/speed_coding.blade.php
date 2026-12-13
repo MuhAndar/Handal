@@ -30,12 +30,6 @@
                 <img src="{{ asset('img/logo_bblsdm_komdigi.png') }}" alt="BBLSDM Komdigi Makassar" class="h-8 sm:h-10 w-auto object-contain">
             </div>
 
-            <div class="flex items-center justify-center gap-2 mb-3">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
-                    <i class="bi bi-code-slash"></i> Aplikasi Scratch 3.0 &bull; Kategori Terbuka (SD &amp; SMP Digabung)
-                </span>
-            </div>
-
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-4">
                 Papan Peringkat <br>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">
@@ -249,22 +243,22 @@
                                     <p class="text-xs font-medium text-slate-300 mb-4"
                                        x-text="podium.second.school"></p>
 
-                                    <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2 text-xs">
+                                    <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80 space-y-2.5 text-xs">
+                                        <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-600/50 flex justify-between items-center">
+                                            <span class="text-slate-300 font-bold uppercase tracking-wider text-[10px]">Skor Final</span>
+                                            <strong class="text-white font-mono text-lg font-black" x-text="(podium.second.score ?? '-') + ' Poin'"></strong>
+                                        </div>
                                         <div class="flex justify-between items-center">
                                             <span class="text-slate-400">Waktu Final:</span>
-                                            <strong class="text-emerald-400 font-mono" x-text="podium.second.time"></strong>
+                                            <strong class="text-emerald-400 font-mono" x-text="podium.second.time || '-'"></strong>
                                         </div>
                                         <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Skor Final:</span>
-                                            <strong class="text-white font-mono" x-text="podium.second.score"></strong>
+                                            <span class="text-slate-400">Skor Kualifikasi:</span>
+                                            <span class="text-slate-200 font-mono font-semibold" x-text="(podium.second.kualifikasi_score ?? '-') + ' Poin (' + (podium.second.kualifikasi_time || '-') + ')'"></span>
                                         </div>
-                                        <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Waktu Kualifikasi:</span>
-                                            <span class="text-slate-300 font-mono text-[11px]" x-text="podium.second.kualifikasi_time"></span>
-                                        </div>
-                                        <div class="flex justify-between items-center pt-1 border-t border-slate-800/80">
-                                            <span class="text-slate-400">Aplikasi:</span>
-                                            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[10px] font-mono" x-text="podium.second.language"></span>
+                                        <div class="flex justify-between items-center pt-1.5 border-t border-slate-800/80">
+                                            <span class="text-slate-400">Rata-rata Skor:</span>
+                                            <strong class="text-cyan-300 font-mono" x-text="(podium.second.average_score ?? '-') + ' Poin'"></strong>
                                         </div>
                                     </div>
                                 </div>
@@ -297,22 +291,22 @@
                                     <p class="text-xs font-semibold text-slate-200 mb-5"
                                        x-text="podium.first.school"></p>
 
-                                    <div class="p-4 rounded-2xl bg-slate-950/80 border border-amber-500/30 space-y-2.5 text-xs">
-                                        <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Waktu Final Tercepat:</span>
-                                            <strong class="text-amber-400 font-mono text-sm" x-text="podium.first.time"></strong>
+                                    <div class="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/40 space-y-2.5 text-xs">
+                                        <div class="p-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/10 border border-amber-400/40 flex justify-between items-center">
+                                            <span class="text-amber-300 font-black uppercase tracking-wider text-[11px]">Skor Final</span>
+                                            <strong class="text-amber-300 font-mono text-xl font-black" x-text="(podium.first.score ?? '-') + ' Poin'"></strong>
                                         </div>
                                         <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Skor Final:</span>
-                                            <strong class="text-emerald-400 font-mono text-sm" x-text="podium.first.score + ' Poin'"></strong>
+                                            <span class="text-slate-400">Waktu Final:</span>
+                                            <strong class="text-emerald-400 font-mono text-sm" x-text="podium.first.time || '-'"></strong>
                                         </div>
                                         <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Waktu Kualifikasi:</span>
-                                            <span class="text-slate-300 font-mono text-xs" x-text="podium.first.kualifikasi_time"></span>
+                                            <span class="text-slate-400">Skor Kualifikasi:</span>
+                                            <span class="text-slate-200 font-mono font-semibold" x-text="(podium.first.kualifikasi_score ?? '-') + ' Poin (' + (podium.first.kualifikasi_time || '-') + ')'"></span>
                                         </div>
-                                        <div class="flex justify-between items-center pt-1 border-t border-slate-800">
-                                            <span class="text-slate-400">Aplikasi:</span>
-                                            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold" x-text="podium.first.language"></span>
+                                        <div class="flex justify-between items-center pt-1.5 border-t border-slate-800">
+                                            <span class="text-slate-400">Rata-rata Skor:</span>
+                                            <strong class="text-cyan-300 font-mono text-sm" x-text="(podium.first.average_score ?? '-') + ' Poin'"></strong>
                                         </div>
                                     </div>
                                 </div>
@@ -340,22 +334,22 @@
                                     <p class="text-xs font-medium text-slate-300 mb-4"
                                        x-text="podium.third.school"></p>
 
-                                    <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-2 text-xs">
+                                    <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80 space-y-2.5 text-xs">
+                                        <div class="p-2.5 rounded-xl bg-amber-900/30 border border-amber-600/40 flex justify-between items-center">
+                                            <span class="text-amber-200 font-bold uppercase tracking-wider text-[10px]">Skor Final</span>
+                                            <strong class="text-white font-mono text-lg font-black" x-text="(podium.third.score ?? '-') + ' Poin'"></strong>
+                                        </div>
                                         <div class="flex justify-between items-center">
                                             <span class="text-slate-400">Waktu Final:</span>
-                                            <strong class="text-emerald-400 font-mono" x-text="podium.third.time"></strong>
+                                            <strong class="text-emerald-400 font-mono" x-text="podium.third.time || '-'"></strong>
                                         </div>
                                         <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Skor Final:</span>
-                                            <strong class="text-white font-mono" x-text="podium.third.score"></strong>
+                                            <span class="text-slate-400">Skor Kualifikasi:</span>
+                                            <span class="text-slate-200 font-mono font-semibold" x-text="(podium.third.kualifikasi_score ?? '-') + ' Poin (' + (podium.third.kualifikasi_time || '-') + ')'"></span>
                                         </div>
-                                        <div class="flex justify-between items-center">
-                                            <span class="text-slate-400">Waktu Kualifikasi:</span>
-                                            <span class="text-slate-300 font-mono text-[11px]" x-text="podium.third.kualifikasi_time"></span>
-                                        </div>
-                                        <div class="flex justify-between items-center pt-1 border-t border-slate-800/80">
-                                            <span class="text-slate-400">Aplikasi:</span>
-                                            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[10px] font-mono" x-text="podium.third.language"></span>
+                                        <div class="flex justify-between items-center pt-1.5 border-t border-slate-800/80">
+                                            <span class="text-slate-400">Rata-rata Skor:</span>
+                                            <strong class="text-cyan-300 font-mono" x-text="(podium.third.average_score ?? '-') + ' Poin'"></strong>
                                         </div>
                                     </div>
                                 </div>
@@ -652,10 +646,11 @@
 <script>
     window.initSpeedCoding = function() {
         const urlParams = new URLSearchParams(window.location.search);
-        const initialYear = urlParams.get('year') || '2025';
+        const latestYear = '{{ $latestYear ?? "2026" }}';
+        const initialYear = urlParams.get('year') || latestYear;
 
         return {
-            selectedYear: initialYear, // Default 2025 (Tahun Lalu / Kiri)
+            selectedYear: initialYear, // Default ke tahun terbaru (2026) atau sesuai parameter ?year=
             competitions: @json($competitions),
             search: '',
             filterStage: 'KUALIFIKASI', // Babak Kualifikasi aktif secara default di sebelah kiri
@@ -696,7 +691,7 @@
                 return text.length > max ? text.slice(0, max) + '...' : text;
             },
 
-            // Ganti tahun batch dengan reset minHeight
+            // Ganti tahun batch dengan reset minHeight & simpan di URL agar tetap bertahan saat refresh
             switchYear(year) {
                 const container = document.getElementById('speed-coding-table-container');
                 if (container) {
@@ -704,13 +699,16 @@
                 }
                 this.selectedYear = year;
                 this.search = '';
+                const url = new URL(window.location.href);
+                url.searchParams.set('year', year);
+                window.history.replaceState({}, '', url);
                 this.$nextTick(() => {
                     this.maintainTableHeight();
                 });
             },
 
             get activeCompetition() {
-                return this.competitions[this.selectedYear] || this.competitions['2025'] || {};
+                return this.competitions[this.selectedYear] || this.competitions['{{ $latestYear ?? "2026" }}'] || {};
             },
 
             get podium() {

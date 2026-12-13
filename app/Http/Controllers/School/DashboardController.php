@@ -12,6 +12,9 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
         $school = $user->school;
+        if (!$school) {
+            abort(403, 'Profil sekolah tidak ditemukan.');
+        }
         $currentSurvey = Survey::where('school_id', $school->id)
             ->where('year', date('Y'))
             ->first();
@@ -19,7 +22,11 @@ class DashboardController extends Controller
             ->orderBy('year', 'desc')
             ->get();
 
+        $activeBadgeSurvey = $historySurveys->first(function ($s) {
+            return $s->has_digital_badge;
+        });
+
         $surveyStatus = $currentSurvey ? $currentSurvey->status : 'none';
-        return view('school.dashboard', compact('user', 'school', 'currentSurvey', 'surveyStatus', 'historySurveys'));
+        return view('school.dashboard', compact('user', 'school', 'currentSurvey', 'surveyStatus', 'historySurveys', 'activeBadgeSurvey'));
     }
 }

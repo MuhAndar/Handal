@@ -86,8 +86,17 @@ class SurveyController extends Controller
             return redirect()->route('school.dashboard')
                 ->with('error', 'Sesi survei tidak ditemukan atau sudah dikunci.');
         }
-        if ($request->has('answers')) {
+        if ($request->has('answers') && is_array($request->answers)) {
+            $validOptions = \App\Models\SurveyQuestionOption::whereIn('question_id', array_keys($request->answers))
+                ->get()
+                ->groupBy('question_id');
+
             foreach ($request->answers as $questionId => $optionId) {
+                $questionOptions = $validOptions->get($questionId);
+                if (!$questionOptions || !$questionOptions->contains('id', (int) $optionId)) {
+                    continue; // Abaikan ID pertanyaan atau opsi yang tidak valid
+                }
+
                 $existingAnswer = SurveyAnswer::where('survey_id', $survey->id)
                     ->where('question_id', $questionId)
                     ->first();
@@ -108,7 +117,7 @@ class SurveyController extends Controller
                         'question_id' => $questionId
                     ],
                     [
-                        'answer_value'   => $optionId,
+                        'answer_value'   => (int) $optionId,
                         'validator_note' => $noteToSave,
                         'is_revised'     => $isRevised,
                     ]
@@ -266,5 +275,63 @@ class SurveyController extends Controller
         ]);
 
         return back()->with('success', 'Permohonan revisi berhasil dikirim ke tim validator. Proses ini memerlukan waktu dan akan divalidasi terlebih dahulu oleh tim validator.');
+    }
+
+    // 7. Unduh Lencana Digital Resmi Sekolah Aman Digital (Untuk Predikat Maju / Unggul)
+    public function downloadBadge($id)
+    {
+        $user = Auth::user();
+        if (!$user->school) {
+            return redirect()->route('school.dashboard')->with('error', 'Profil sekolah tidak ditemukan.');
+        }
+
+        $survey = Survey::with('school')
+            ->where('school_id', $user->school->id)
+            ->where('id', $id)
+            ->firstOrFail();
+
+        if (!$survey->has_digital_badge) {
+            return back()->with('error', 'Lencana resmi hanya tersedia untuk predikat Sekolah Maju (Platinum) dan Sekolah Unggul Digital (Diamond) yang masih aktif.');
+        }
+
+        $schoolName = htmlspecialchars($survey->school->name, ENT_XML1, 'UTF-8');
+        $npsn = htmlspecialchars($survey->school->npsn ?? '-', ENT_XML1, 'UTF-8');
+        $predikat = htmlspecialchars($survey->rank_label, ENT_XML1, 'UTF-8');
+        $tier = (float) $survey->total_score > 85 ? 'DIAMOND TIER' : 'PLATINUM TIER';
+        $accent = (float) $survey->total_score > 85 ? '#a855f7' : '#06b6d4';
+        $score = number_format((float) $survey->total_score, 1);
+        $validUntil = $survey->effective_expires_at ? $survey->effective_expires_at->format('d M Y') : '-';
+        $year = htmlspecialchars((string) ($survey->year ?? date('Y')), ENT_XML1, 'UTF-8');
+
+        $svg = <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="24" fill="url(#bg)"/>
+  <rect x="8" y="8" width="624" height="304" rx="20" fill="none" stroke="{$accent}" stroke-width="3" opacity="0.8"/>
+  <text x="32" y="48" fill="{$accent}" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="2">LENCANA RESMI SEKOLAH AMAN DIGITAL • HANDAL</text>
+  <text x="32" y="92" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">{$schoolName}</text>
+  <text x="32" y="120" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">NPSN: {$npsn} • Periode Asesmen {$year}</text>
+  <rect x="32" y="148" width="280" height="54" rx="14" fill="{$accent}" opacity="0.18"/>
+  <text x="48" y="172" fill="{$accent}" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">{$tier}</text>
+  <text x="48" y="192" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">{$predikat}</text>
+  <rect x="332" y="148" width="130" height="54" rx="14" fill="#ffffff" opacity="0.08"/>
+  <text x="350" y="170" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">SKOR MANDIRI</text>
+  <text x="350" y="193" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">{$score} / 100</text>
+  <text x="32" y="254" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Masa Berlaku Predikat (2 Tahun): s.d. {$validUntil}</text>
+  <text x="32" y="282" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">Diverifikasi oleh Tim Validator Program HANDAL • BBLSDM Komdigi Makassar</text>
+</svg>
+SVG;
+
+        $filename = 'lencana-handal-' . ($survey->school->npsn ?? $survey->id) . '-' . ($survey->year ?? date('Y')) . '.svg';
+
+        return response($svg, 200, [
+            'Content-Type' => 'image/svg+xml; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ]);
     }
 }

@@ -90,43 +90,49 @@ class SpeedCodingController extends Controller
 
             $podium = [
                 'first' => isset($winners[0]) ? [
-                    'rank'             => 1,
-                    'name'             => $winners[0]['name'],
-                    'school'           => $winners[0]['school'],
-                    'kelas'            => $winners[0]['kelas'],
-                    'jenjang'          => $winners[0]['jenjang'],
-                    'language'         => $winners[0]['language'],
-                    'time'             => $winners[0]['final_time'],
-                    'score'            => $winners[0]['final_score'],
-                    'kualifikasi_time' => $winners[0]['kualifikasi_time'],
-                    'badge'            => 'Gold Medalist 🥇',
-                    'avatar'           => $winners[0]['avatar']
+                    'rank'              => 1,
+                    'name'              => $winners[0]['name'],
+                    'school'            => $winners[0]['school'],
+                    'kelas'             => $winners[0]['kelas'],
+                    'jenjang'           => $winners[0]['jenjang'],
+                    'language'          => $winners[0]['language'],
+                    'time'              => $winners[0]['final_time'],
+                    'score'             => $winners[0]['final_score'],
+                    'kualifikasi_time'  => $winners[0]['kualifikasi_time'],
+                    'kualifikasi_score' => $winners[0]['kualifikasi_score'],
+                    'average_score'     => $winners[0]['final_score'] !== null ? round(($winners[0]['final_score'] + $winners[0]['kualifikasi_score']) / 2, 2) : null,
+                    'badge'             => 'Gold Medalist 🥇',
+                    'avatar'            => $winners[0]['avatar']
                 ] : null,
                 'second' => isset($winners[1]) ? [
-                    'rank'             => 2,
-                    'name'             => $winners[1]['name'],
-                    'school'           => $winners[1]['school'],
-                    'kelas'            => $winners[1]['kelas'],
-                    'jenjang'          => $winners[1]['jenjang'],
-                    'language'         => $winners[1]['language'],
-                    'time'             => $winners[1]['final_time'],
-                    'score'            => $winners[1]['final_score'],
-                    'kualifikasi_time' => $winners[1]['kualifikasi_time'],
-                    'badge'            => 'Silver Medalist 🥈',
-                    'avatar'           => $winners[1]['avatar']
+                    'rank'              => 2,
+                    'name'              => $winners[1]['name'],
+                    'school'            => $winners[1]['school'],
+                    'kelas'             => $winners[1]['kelas'],
+                    'jenjang'           => $winners[1]['jenjang'],
+                    'language'          => $winners[1]['language'],
+                    'time'              => $winners[1]['final_time'],
+                    'score'             => $winners[1]['final_score'],
+                    'kualifikasi_time'  => $winners[1]['kualifikasi_time'],
+                    'kualifikasi_score' => $winners[1]['kualifikasi_score'],
+                    'average_score'     => $winners[1]['final_score'] !== null ? round(($winners[1]['final_score'] + $winners[1]['kualifikasi_score']) / 2, 2) : null,
+                    'badge'             => 'Silver Medalist 🥈',
+                    'avatar'            => $winners[1]['avatar']
                 ] : null,
                 'third' => isset($winners[2]) ? [
-                    'rank'             => 3,
-                    'name'             => $winners[2]['name'],
-                    'school'           => $winners[2]['school'],
-                    'kelas'            => $winners[2]['kelas'],
-                    'jenjang'          => $winners[2]['jenjang'],
-                    'language'         => $winners[2]['language'],
-                    'time'             => $winners[2]['final_time'],
-                    'score'            => $winners[2]['final_score'],
-                    'kualifikasi_time' => $winners[2]['kualifikasi_time'],
-                    'badge'            => 'Bronze Medalist 🥉',
-                    'avatar'           => $winners[2]['avatar']
+                    'rank'              => 3,
+                    'name'              => $winners[2]['name'],
+                    'school'            => $winners[2]['school'],
+                    'kelas'             => $winners[2]['kelas'],
+                    'jenjang'           => $winners[2]['jenjang'],
+                    'language'          => $winners[2]['language'],
+                    'time'              => $winners[2]['final_time'],
+                    'score'             => $winners[2]['final_score'],
+                    'kualifikasi_time'  => $winners[2]['kualifikasi_time'],
+                    'kualifikasi_score' => $winners[2]['kualifikasi_score'],
+                    'average_score'     => $winners[2]['final_score'] !== null ? round(($winners[2]['final_score'] + $winners[2]['kualifikasi_score']) / 2, 2) : null,
+                    'badge'             => 'Bronze Medalist 🥉',
+                    'avatar'            => $winners[2]['avatar']
                 ] : null,
             ];
 
@@ -173,6 +179,8 @@ class SpeedCodingController extends Controller
             ];
         }
 
-        return view('pages.speed_coding', compact('competitions', 'isAdmin', 'allowPreview'));
+        $latestYear = (string) ($batches->max('year') ?? '2026');
+
+        return view('pages.speed_coding', compact('competitions', 'isAdmin', 'allowPreview', 'latestYear'));
     }
 }

@@ -76,12 +76,12 @@
                             'hover:shadow-[0_10px_40px_rgba(226,232,240,0.5)] relative overflow-hidden group/shine hover:-translate-y-1 transition-all duration-500',
                         'decor_element' => $shineEffect,
                     ];
-                } elseif (str_contains($rankLabel, 'gagal')) {
+                } elseif (str_contains($rankLabel, 'gagal') || str_contains($rankLabel, 'binaan')) {
                     $theme = [
-                        'bg_gradient' => 'from-gray-900 via-slate-900 to-black',
-                        'card_border' => 'border-gray-700',
-                        'text_accent' => 'text-gray-400',
-                        'icon_bg' => 'bg-gray-800',
+                        'bg_gradient' => 'from-amber-900 via-stone-900 to-slate-900',
+                        'card_border' => 'border-amber-700/60',
+                        'text_accent' => 'text-amber-200',
+                        'icon_bg' => 'bg-amber-950/60',
                         'anim_class' => '',
                         'decor_element' => '',
                     ];
@@ -125,8 +125,8 @@
 
                             <div
                                 class="w-20 h-20 flex items-center justify-center rounded-full mb-3 {{ $theme['icon_bg'] }} border border-white/20 shadow-inner z-10 relative">
-                                @if (str_contains($rankLabel, 'gagal'))
-                                    <i class="bi bi-x-circle text-4xl text-gray-500"></i>
+                                @if (str_contains($rankLabel, 'gagal') || str_contains($rankLabel, 'binaan'))
+                                    <i class="bi bi-shield-exclamation text-4xl text-amber-300"></i>
                                 @else
                                     <i
                                         class="bi {{ $currentSurvey->rank_icon ?? 'bi-shield' }} text-4xl drop-shadow-md"></i>
@@ -141,11 +141,27 @@
                             <span
                                 class="text-5xl font-black text-white drop-shadow-lg z-10 relative">{{ number_format($currentSurvey->total_score, 1) }}</span>
 
-                            <div class="mt-6 w-full z-10 relative">
+                            @if ($currentSurvey->effective_expires_at)
+                                <div class="mt-3 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] font-semibold text-white/90 z-10 relative">
+                                    <i class="bi bi-calendar-check mr-1"></i>
+                                    Masa Berlaku 2 Tahun: s.d. {{ $currentSurvey->effective_expires_at->format('d M Y') }}
+                                    @if ($currentSurvey->is_expired)
+                                        <span class="ml-1 text-rose-300 font-bold">(Kedaluwarsa)</span>
+                                    @endif
+                                </div>
+                            @endif
+
+                            <div class="mt-6 w-full z-10 relative space-y-2">
                                 <a href="{{ route('school.survey.result', $currentSurvey->id) }}"
                                     class="block w-full py-2.5 rounded-xl bg-white text-slate-800 font-bold text-sm hover:bg-slate-100 transition-colors shadow-sm">
                                     Lihat Rincian
                                 </a>
+                                @if ($currentSurvey->has_digital_badge)
+                                    <a href="{{ route('school.survey.badge', $currentSurvey->id) }}"
+                                        class="block w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs transition-colors">
+                                        <i class="bi bi-award-fill mr-1"></i> Unduh Lencana Resmi (.SVG)
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -207,6 +223,28 @@
 
             </div>
         </div>
+
+        @if (!$isVerified && !empty($activeBadgeSurvey))
+            <div class="mb-8 p-5 rounded-3xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-sm">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-black text-emerald-950">
+                            Predikat Aktif: {{ $activeBadgeSurvey->rank_label }} (Periode {{ $activeBadgeSurvey->year }})
+                        </h4>
+                        <p class="text-xs text-emerald-900/90 mt-1">
+                            Lencana resmi Sekolah Aman Digital Anda berlaku 2 tahun hingga <strong>{{ $activeBadgeSurvey->effective_expires_at?->format('d M Y') }}</strong>. Anda tetap dapat mengajukan asesmen ulang tahun ini di atas.
+                        </p>
+                    </div>
+                </div>
+                <a href="{{ route('school.survey.badge', $activeBadgeSurvey->id) }}"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex-shrink-0 transition-colors">
+                    <i class="bi bi-download"></i> Unduh Lencana Resmi
+                </a>
+            </div>
+        @endif
 
         @if ($surveyStatus === 'verified' && $school->student_respondents_count < 10)
             <div class="mb-8 p-5 rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">

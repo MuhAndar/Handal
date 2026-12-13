@@ -10,6 +10,16 @@ use Illuminate\Support\Facades\DB;
 
 class SurveySeeder extends Seeder
 {
+    /**
+     * Seeder Instrumen Asesmen Mandiri (Bobot 70%)
+     * Diselaraskan dengan Excel "INSTRUMEN -Indikator-SIMULASI HANDAL - 9 DES 2026.xlsx" (Sheet: Indikator).
+     *
+     * Catatan:
+     * - Domain 1 (SDM & Literasi Digital): 6 indikator, skala poin 1, 2, 3, 4, 5
+     * - Domain 2 (Infrastruktur Digital): 5 indikator, skala poin 0, 1, 2, 3, 5 (loncat dari 3 ke 5)
+     * - Domain 3 (Keamanan Digital): 4 indikator, skala poin 1-5 (BYOD: 1, 3, 5)
+     * - Domain 4 (Sosial Digital, 6 indikator) diambil melalui Survei Siswa (Bobot 30%) pada StudentSurveyQuestionSeeder.
+     */
     public function run(): void
     {
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
@@ -24,23 +34,13 @@ class SurveySeeder extends Seeder
                 'weight' => 1,
                 'questions' => [
                     [
-                        'text' => 'Kesadaran Cyber bullying',
+                        'text' => '% partisipasi warga sekolah mengikuti dan lulus pelatihan literasi digital / microskill',
                         'options' => [
-                            ['score' => 1, 'text' => '<20%'],
-                            ['score' => 2, 'text' => '40%'],
-                            ['score' => 3, 'text' => '60%'],
-                            ['score' => 4, 'text' => '70%'],
-                            ['score' => 5, 'text' => '90%>'],
-                        ]
-                    ],
-                    [
-                        'text' => '% kelulusan peserta microskill',
-                        'options' => [
-                            ['score' => 1, 'text' => '<20%'],
-                            ['score' => 2, 'text' => '20-49%'],
-                            ['score' => 3, 'text' => '50-69%'],
-                            ['score' => 4, 'text' => '70-89%'],
-                            ['score' => 5, 'text' => '90%>'],
+                            ['score' => 1, 'text' => '< 20%'],
+                            ['score' => 2, 'text' => '20–49%'],
+                            ['score' => 3, 'text' => '50–69%'],
+                            ['score' => 4, 'text' => '70–89%'],
+                            ['score' => 5, 'text' => '≥ 90%'],
                         ]
                     ],
                     [
@@ -50,7 +50,7 @@ class SurveySeeder extends Seeder
                             ['score' => 2, 'text' => '1 Lokal'],
                             ['score' => 3, 'text' => '2 Lokal'],
                             ['score' => 4, 'text' => '1 Provinsi'],
-                            ['score' => 5, 'text' => '>= 1 Nasional'],
+                            ['score' => 5, 'text' => '≥ 1 Nasional'],
                         ]
                     ],
                     [
@@ -64,7 +64,7 @@ class SurveySeeder extends Seeder
                         ]
                     ],
                     [
-                        'text' => 'Komunitas / Grup Belajar / ekstrakurikuler Siswa bidang teknologi',
+                        'text' => 'Komunitas / Grup Belajar / ekstrakurikuler Siswa bertemakan teknologi dan digital',
                         'options' => [
                             ['score' => 1, 'text' => 'Tidak Ada'],
                             ['score' => 2, 'text' => '1 Tema'],
@@ -74,23 +74,23 @@ class SurveySeeder extends Seeder
                         ]
                     ],
                     [
-                        'text' => 'Pelatihan pengembangan SDM Internal dibidang TIK.',
+                        'text' => 'Pelatihan pengembangan SDM Internal di bidang TIK',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Pernah'],
-                            ['score' => 2, 'text' => 'Jarang (1x setahun)'],
-                            ['score' => 3, 'text' => 'Cukup (1x per semester)'],
-                            ['score' => 4, 'text' => 'Rutin (Triwulan)'],
-                            ['score' => 5, 'text' => 'Sangat Rutin & Terjadwal'],
+                            ['score' => 1, 'text' => 'Tidak ada'],
+                            ['score' => 2, 'text' => 'Ada namun tak terjadwal'],
+                            ['score' => 3, 'text' => 'Terjadwal dan terlaksana tiap semester'],
+                            ['score' => 4, 'text' => 'Terjadwal dan terlaksana tiap bulan'],
+                            ['score' => 5, 'text' => 'Terjadwal dan terlaksana tiap pekan'],
                         ]
                     ],
                     [
                         'text' => 'Tim teknis/dukungan IT',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Ada'],
-                            ['score' => 2, 'text' => 'Merangkap Guru'],
-                            ['score' => 3, 'text' => 'Ada (Paruh Waktu)'],
-                            ['score' => 4, 'text' => 'Ada (Penuh Waktu)'],
-                            ['score' => 5, 'text' => 'Tim IT Profesional Lengkap'],
+                            ['score' => 1, 'text' => 'Tidak ada'],
+                            ['score' => 2, 'text' => '1 Guru merangkap'],
+                            ['score' => 3, 'text' => 'Beberapa guru merangkap tim'],
+                            ['score' => 4, 'text' => 'Tim teknis Profesional dari eksternal'],
+                            ['score' => 5, 'text' => 'Tim teknis Profesional di internal'],
                         ]
                     ],
                 ]
@@ -101,53 +101,53 @@ class SurveySeeder extends Seeder
                 'weight' => 2,
                 'questions' => [
                     [
-                        'text' => 'Spesifikasi Perangkat Komputer (Benchmarking)',
+                        'text' => 'Kehandalan Perangkat Komputer (DXDIAG / Performance & Functional Readiness)',
                         'options' => [
-                            ['score' => 1, 'text' => 'Sangat Rendah'],
-                            ['score' => 2, 'text' => 'Rendah'],
-                            ['score' => 3, 'text' => 'Cukup'],
-                            ['score' => 4, 'text' => 'Tinggi'],
-                            ['score' => 5, 'text' => 'Sangat Tinggi (High-End)'],
+                            ['score' => 0, 'text' => 'Tidak ada Perangkat'],
+                            ['score' => 1, 'text' => 'Kurang (Perlu Peremajaan) - Perangkat sering hang, OS tidak didukung pembaruan keamanan, atau gagal menjalankan perangkat lunak wajib kurikulum'],
+                            ['score' => 2, 'text' => 'Cukup (Terbatas) - Terjadi jeda (lag) saat membuka lebih dari dua aplikasi, booting cukup lama, masih bisa untuk mengetik atau ujian daring ringan'],
+                            ['score' => 3, 'text' => 'Baik (Memadai) - Aplikasi standar berjalan lancar, mampu multitasking ringan hingga menengah, pembaruan keamanan aktif, ujian berbasis komputer lancar'],
+                            ['score' => 5, 'text' => 'Sangat Baik (Optimal) - Semua aplikasi kurikulum berjalan sangat lancar tanpa jeda, booting cepat, OS versi terbaru, siap AI / komputasi berat'],
                         ]
                     ],
                     [
-                        'text' => 'Perangkat Lainnya (LCD Proyektor, Wifi, dll)',
+                        'text' => 'Perangkat Lainnya (LCD Proyektor, Wifi Extender, Server, CCTV)',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Memadai'],
-                            ['score' => 2, 'text' => 'Kurang Memadai'],
-                            ['score' => 3, 'text' => 'Cukup Memadai'],
-                            ['score' => 4, 'text' => 'Memadai'],
-                            ['score' => 5, 'text' => 'Sangat Lengkap & Canggih'],
+                            ['score' => 0, 'text' => 'Tidak ada'],
+                            ['score' => 1, 'text' => '1 perangkat terpenuhi'],
+                            ['score' => 2, 'text' => '2 perangkat terpenuhi'],
+                            ['score' => 3, 'text' => '3 perangkat terpenuhi'],
+                            ['score' => 5, 'text' => 'Semua (4 perangkat terpenuhi: LCD Proyektor, Wifi Extender, Server, CCTV)'],
                         ]
                     ],
                     [
-                        'text' => 'Rasio perangkat komputer per siswa',
+                        'text' => 'Rasio perangkat komputer per area (administrasi, guru, lab, ruang kelas, tambahan)',
                         'options' => [
-                            ['score' => 1, 'text' => '1 : >5 Siswa'],
-                            ['score' => 2, 'text' => '1 : 4 Siswa'],
-                            ['score' => 3, 'text' => '1 : 3 Siswa'],
-                            ['score' => 4, 'text' => '1 : 2 Siswa'],
-                            ['score' => 5, 'text' => '1 : 1 Siswa (Ideal)'],
+                            ['score' => 0, 'text' => '1 area terpenuhi'],
+                            ['score' => 1, 'text' => '2 area terpenuhi'],
+                            ['score' => 2, 'text' => '3 area terpenuhi'],
+                            ['score' => 3, 'text' => '4 area terpenuhi'],
+                            ['score' => 5, 'text' => 'Semua (5 area terpenuhi: administrasi, guru, lab, ruang kelas, tambahan)'],
                         ]
                     ],
                     [
                         'text' => 'Ketersediaan internet stabil',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Ada Internet'],
-                            ['score' => 2, 'text' => 'Sering Gangguan'],
-                            ['score' => 3, 'text' => 'Cukup Stabil'],
-                            ['score' => 4, 'text' => 'Stabil & Cepat'],
-                            ['score' => 5, 'text' => 'Sangat Cepat (Dedicated)'],
+                            ['score' => 0, 'text' => 'Tidak ada'],
+                            ['score' => 1, 'text' => 'Sering putus'],
+                            ['score' => 2, 'text' => 'Cukup stabil'],
+                            ['score' => 3, 'text' => 'Stabil (> 70%)'],
+                            ['score' => 5, 'text' => 'Stabil + backup'],
                         ]
                     ],
                     [
                         'text' => 'Penggunaan LMS/e-learning',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Menggunakan'],
-                            ['score' => 2, 'text' => 'Hanya Share Materi (WA/Drive)'],
-                            ['score' => 3, 'text' => 'Menggunakan Google Classroom'],
-                            ['score' => 4, 'text' => 'LMS Terintegrasi Sederhana'],
-                            ['score' => 5, 'text' => 'LMS Full Fitur (Moodle/Custom)'],
+                            ['score' => 0, 'text' => 'Tidak ada penggunaan LMS'],
+                            ['score' => 1, 'text' => 'Hanya pada 1 Guru/Mapel yang menerapkan dengan inisiatif sendiri'],
+                            ['score' => 2, 'text' => 'Beberapa Guru/Mapel menerapkan dengan inisiatif sendiri'],
+                            ['score' => 3, 'text' => 'Mayoritas Guru / Mapel menerapkan E-Learning'],
+                            ['score' => 5, 'text' => 'Kebijakan wajib implementasi E-Learning pada seluruh mata pelajaran dan guru'],
                         ]
                     ],
                 ]
@@ -158,100 +158,41 @@ class SurveySeeder extends Seeder
                 'weight' => 3,
                 'questions' => [
                     [
-                        'text' => 'Kebijakan pembatasan penggunaan perangkat elektronik',
+                        'text' => 'Kebijakan pembatasan penggunaan perangkat elektronik sendiri (BYOD)',
                         'options' => [
-                            ['score' => 1, 'text' => 'Bebas Tanpa Aturan'],
-                            ['score' => 2, 'text' => 'Ada Aturan Lisan'],
-                            ['score' => 3, 'text' => 'Aturan Tertulis (Jarang Diterapkan)'],
-                            ['score' => 4, 'text' => 'Aturan Tertulis & Diterapkan'],
-                            ['score' => 5, 'text' => 'Kebijakan Ketat & Dipantau Sistem'],
+                            ['score' => 1, 'text' => 'Tidak ada kebijakan tertulis'],
+                            ['score' => 3, 'text' => 'Ada Kebijakan Tertulis terkait Pembatasan BYOD'],
+                            ['score' => 5, 'text' => 'Ada kebijakan tertulis terkait pembatasan BYOD disertai dengan pengawasan'],
                         ]
                     ],
                     [
-                        'text' => 'Analisa Riwayat Komputer',
+                        'text' => 'Analisa Riwayat Komputer (Persentase bebas konten negatif)',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Pernah Dicek'],
-                            ['score' => 2, 'text' => 'Jarang Dicek'],
-                            ['score' => 3, 'text' => 'Dicek Manual Berkala'],
-                            ['score' => 4, 'text' => 'Dicek Rutin Mingguan'],
-                            ['score' => 5, 'text' => 'Monitoring Realtime/Log Server'],
+                            ['score' => 1, 'text' => '20% tidak ada konten negatif'],
+                            ['score' => 2, 'text' => '40% tidak ada konten negatif'],
+                            ['score' => 3, 'text' => '60% tidak ada konten negatif'],
+                            ['score' => 4, 'text' => '80% tidak ada konten negatif'],
+                            ['score' => 5, 'text' => '90% tidak ada konten negatif'],
                         ]
                     ],
                     [
-                        'text' => 'Penerapan Keamanan Lainnya',
+                        'text' => 'Penerapan Keamanan Lainnya (2FA Akun Sekolah, Basic Antivirus, OS Up-to-date, Firewall, TTE)',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Ada Pengamanan'],
-                            ['score' => 2, 'text' => 'Hanya Antivirus Gratis'],
-                            ['score' => 3, 'text' => 'Antivirus Berbayar'],
-                            ['score' => 4, 'text' => 'Antivirus & Firewall'],
-                            ['score' => 5, 'text' => 'Keamanan Berlapis (AV, Firewall, Proxy)'],
+                            ['score' => 1, 'text' => '1 aspek keamanan diterapkan'],
+                            ['score' => 2, 'text' => '2 aspek keamanan diterapkan'],
+                            ['score' => 3, 'text' => '3 aspek keamanan diterapkan'],
+                            ['score' => 4, 'text' => '4 aspek keamanan diterapkan'],
+                            ['score' => 5, 'text' => 'Semua (5 aspek diterapkan: 2FA, Antivirus, OS up-to-date, Firewall, TTE)'],
                         ]
                     ],
                     [
                         'text' => 'Backup data & Penanganan Insiden',
                         'options' => [
-                            ['score' => 1, 'text' => 'Tidak Ada Backup'],
-                            ['score' => 2, 'text' => 'Backup Manual Jarang'],
-                            ['score' => 3, 'text' => 'Backup Manual Rutin'],
-                            ['score' => 4, 'text' => 'Backup Otomatis Lokal'],
-                            ['score' => 5, 'text' => 'Backup Otomatis Cloud & SOP Insiden'],
-                        ]
-                    ],
-                ]
-            ],
-
-            [
-                'name' => 'Sosial Digital',
-                'weight' => 4,
-                'questions' => [
-                    [
-                        'text' => 'Kesadaran Jejak Digital',
-                        'options' => [
-                            ['score' => 1, 'text' => 'Sangat Rendah'],
-                            ['score' => 2, 'text' => 'Rendah'],
-                            ['score' => 3, 'text' => 'Cukup'],
-                            ['score' => 4, 'text' => 'Tinggi'],
-                            ['score' => 5, 'text' => 'Sangat Tinggi'],
-                        ]
-                    ],
-                    [
-                        'text' => 'Positif Sosial Media',
-                        'options' => [
-                            ['score' => 1, 'text' => 'Sering Ada Konflik/Negatif'],
-                            ['score' => 2, 'text' => 'Kurang Kondusif'],
-                            ['score' => 3, 'text' => 'Netral'],
-                            ['score' => 4, 'text' => 'Positif'],
-                            ['score' => 5, 'text' => 'Sangat Positif & Produktif'],
-                        ]
-                    ],
-                    [
-                        'text' => 'Interaksi Digital yang Inklusif dan Toleran',
-                        'options' => [
-                            ['score' => 1, 'text' => 'Sangat Buruk'],
-                            ['score' => 2, 'text' => 'Buruk'],
-                            ['score' => 3, 'text' => 'Cukup'],
-                            ['score' => 4, 'text' => 'Baik'],
-                            ['score' => 5, 'text' => 'Sangat Baik'],
-                        ]
-                    ],
-                    [
-                        'text' => 'Pemahaman terkait berita "HOAX"',
-                        'options' => [
-                            ['score' => 1, 'text' => 'Mudah Percaya Hoax'],
-                            ['score' => 2, 'text' => 'Kurang Paham Cek Fakta'],
-                            ['score' => 3, 'text' => 'Cukup Paham'],
-                            ['score' => 4, 'text' => 'Kritis Terhadap Informasi'],
-                            ['score' => 5, 'text' => 'Sangat Kritis & Aktif Mengklarifikasi'],
-                        ]
-                    ],
-                    [
-                        'text' => 'Pemahaman terkait Privasi digital dan Doxing',
-                        'options' => [
-                            ['score' => 1, 'text' => 'Tidak Peduli Privasi'],
-                            ['score' => 2, 'text' => 'Kurang Hati-hati'],
-                            ['score' => 3, 'text' => 'Cukup Hati-hati'],
-                            ['score' => 4, 'text' => 'Menjaga Privasi'],
-                            ['score' => 5, 'text' => 'Sangat Menjaga & Mengedukasi Lainnya'],
+                            ['score' => 1, 'text' => 'Tidak ada sistem backup'],
+                            ['score' => 2, 'text' => 'Terdapat backup namun hanya berupa backup pribadi'],
+                            ['score' => 3, 'text' => 'Terdapat local backup oleh sekolah'],
+                            ['score' => 4, 'text' => 'Terdapat local dan cloud backup seluruh sistem sekolah'],
+                            ['score' => 5, 'text' => 'Terdapat local dan cloud backup seluruh sistem sekolah & penanganan insiden'],
                         ]
                     ],
                 ]

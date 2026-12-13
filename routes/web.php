@@ -54,6 +54,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/survey/step/{step}', [SurveyController::class, 'step'])->name('survey.step');
         Route::post('/survey/process/{step}', [SurveyController::class, 'process'])->name('survey.process');
         Route::get('/survey/result/{id}', [SurveyController::class, 'result'])->name('survey.result');
+        Route::get('/survey/result/{id}/badge', [SurveyController::class, 'downloadBadge'])->name('survey.badge');
         Route::post('/survey/result/{id}/request-revision', [SurveyController::class, 'requestRevision'])->name('survey.request_revision');
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile/update', [ProfileController::class, 'update'])->name('profile.update');

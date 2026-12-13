@@ -99,13 +99,13 @@ class School extends Model
      */
     public function getRankLabelAttribute()
     {
-        $score = $this->current_score;
+        $score = (float) $this->current_score;
 
-        if ($score >= 86) return 'Sekolah Unggul Digital';
-        if ($score >= 76) return 'Sekolah Maju';
-        if ($score >= 51) return 'Sekolah Berkembang';
-        if ($score >= 31) return 'Sekolah Pemula';
-        return 'Perlu Pendampingan';
+        if ($score > 85) return 'Sekolah Unggul Digital';
+        if ($score > 75) return 'Sekolah Maju';
+        if ($score > 50) return 'Sekolah Berkembang';
+        if ($score >= 30) return 'Sekolah Pemula';
+        return 'Sekolah Binaan';
     }
 
     /**
@@ -113,13 +113,13 @@ class School extends Model
      */
     public function getRankColorAttribute()
     {
-        $score = $this->current_score;
+        $score = (float) $this->current_score;
 
-        if ($score >= 86) return 'bg-cyan-100 text-cyan-800 border-cyan-300';
-        if ($score >= 76) return 'bg-blue-100 text-blue-800 border-blue-300';
-        if ($score >= 51) return 'bg-amber-100 text-amber-800 border-amber-300';
-        if ($score >= 31) return 'bg-slate-100 text-slate-700 border-slate-300';
-        return 'bg-rose-100 text-rose-800 border-rose-300';
+        if ($score > 85) return 'bg-cyan-100 text-cyan-800 border-cyan-300';
+        if ($score > 75) return 'bg-blue-100 text-blue-800 border-blue-300';
+        if ($score > 50) return 'bg-amber-100 text-amber-800 border-amber-300';
+        if ($score >= 30) return 'bg-slate-100 text-slate-700 border-slate-300';
+        return 'bg-amber-900/10 text-amber-900 border-amber-300';
     }
 
     /**
@@ -127,13 +127,13 @@ class School extends Model
      */
     public function getRankIconAttribute()
     {
-        $score = $this->current_score;
+        $score = (float) $this->current_score;
 
-        if ($score >= 86) return 'bi-gem';
-        if ($score >= 76) return 'bi-trophy-fill';
-        if ($score >= 51) return 'bi-award-fill';
-        if ($score >= 31) return 'bi-star-fill';
-        return 'bi-exclamation-triangle-fill';
+        if ($score > 85) return 'bi-gem';
+        if ($score > 75) return 'bi-trophy-fill';
+        if ($score > 50) return 'bi-award-fill';
+        if ($score >= 30) return 'bi-star-fill';
+        return 'bi-shield-exclamation';
     }
 
     /**

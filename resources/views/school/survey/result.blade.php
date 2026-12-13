@@ -129,14 +129,14 @@
                         'decor_element'=> $shineEffect
                     ];
                 }
-                // 5. GAGAL -> HITAM (TIDAK ADA ANIMASI SHINE)
-                elseif (str_contains($rankLabel, 'gagal')) {
+                // 5. BINAAN / GAGAL -> COKLAT PERUNGGU / GELAP
+                elseif (str_contains($rankLabel, 'gagal') || str_contains($rankLabel, 'binaan')) {
                     $theme = [
-                        'card_bg'      => 'from-gray-900 via-slate-900 to-black',
-                        'text_main'    => 'text-gray-400',
-                        'text_sub'     => 'text-gray-500',
-                        'icon_bg'      => 'bg-gray-800',
-                        'border'       => 'border-gray-700',
+                        'card_bg'      => 'from-amber-950 via-stone-900 to-slate-900',
+                        'text_main'    => 'text-amber-100',
+                        'text_sub'     => 'text-amber-300/80',
+                        'icon_bg'      => 'bg-amber-900/50',
+                        'border'       => 'border-amber-700/60',
                         'anim_class'   => '',
                         'decor_element'=> ''
                     ];
@@ -162,11 +162,19 @@
                         <span class="text-2xl font-bold opacity-70 ml-2">/100</span>
                     </div>
 
-                    <div class="mt-4 inline-flex items-center gap-2 bg-black/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
-                        <span class="w-2.5 h-2.5 rounded-full {{ $isVerified ? 'bg-green-400 shadow-[0_0_10px_#4ade80]' : 'bg-slate-400' }}"></span>
-                        <span class="text-xs font-bold uppercase tracking-wide text-white">
-                            {{ $survey->status ?? 'Draft' }}
-                        </span>
+                    <div class="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <div class="inline-flex items-center gap-2 bg-black/20 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
+                            <span class="w-2.5 h-2.5 rounded-full {{ $isVerified ? 'bg-green-400 shadow-[0_0_10px_#4ade80]' : 'bg-slate-400' }}"></span>
+                            <span class="text-xs font-bold uppercase tracking-wide text-white">
+                                {{ $survey->status ?? 'Draft' }}
+                            </span>
+                        </div>
+                        @if ($isVerified && $survey->effective_expires_at)
+                            <div class="inline-flex items-center gap-1.5 bg-black/20 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-semibold text-white/90">
+                                <i class="bi bi-calendar-check"></i>
+                                <span>Berlaku 2 Tahun s.d. {{ $survey->effective_expires_at->format('d M Y') }}</span>
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -183,8 +191,8 @@
                             {!! $theme['decor_element'] !!}
 
                             <div class="w-16 h-16 rounded-xl {{ $theme['icon_bg'] }} flex items-center justify-center border border-white/20 shadow-inner group-hover/card:rotate-[10deg] transition-transform duration-500 relative z-10">
-                                @if(str_contains($rankLabel, 'gagal'))
-                                    <i class="bi bi-x-circle text-4xl {{ $theme['text_main'] }} drop-shadow-md"></i>
+                                @if(str_contains($rankLabel, 'gagal') || str_contains($rankLabel, 'binaan'))
+                                    <i class="bi bi-shield-exclamation text-4xl {{ $theme['text_main'] }} drop-shadow-md"></i>
                                 @else
                                     <i class="bi {{ $survey->rank_icon ?? 'bi-shield-check' }} text-4xl {{ $theme['text_main'] }} drop-shadow-md"></i>
                                 @endif
@@ -226,6 +234,12 @@
                 </button>
 
                 @if (in_array($status, ['submitted', 'verified', 'approved']))
+                    @if ($survey->has_digital_badge)
+                        <a href="{{ route('school.survey.badge', $survey->id) }}"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all">
+                            <i class="bi bi-award-fill"></i> Unduh Lencana Resmi
+                        </a>
+                    @endif
                     @if (($survey->revision_status ?? 'none') === 'pending')
                         <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
                             <i class="bi bi-hourglass-split animate-spin"></i>

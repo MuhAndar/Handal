@@ -120,9 +120,12 @@ class ValidatorController extends Controller
                 }
             }
 
+            $now = now();
             $survey->update([
                 'status' => 'verified',
-                'validator_id' => Auth::id()
+                'validator_id' => Auth::id(),
+                'verified_at' => $now,
+                'expires_at' => $now->copy()->addYears(2),
             ]);
             $this->recalculateScore($survey);
 

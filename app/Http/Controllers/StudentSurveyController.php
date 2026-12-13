@@ -88,6 +88,14 @@ class StudentSurveyController extends Controller
 
         $request->validate($rules, $messages);
 
+        $validQuestionIds = $questions->pluck('id')->map(fn($id) => (int) $id)->all();
+        foreach (array_keys($request->answers) as $qId) {
+            if (!in_array((int) $qId, $validQuestionIds, true)) {
+                return redirect()->route('student.survey.show', $code)
+                    ->with('error', 'Data pertanyaan survei tidak valid.');
+            }
+        }
+
         DB::transaction(function () use ($request, $school, $questions, $deviceToken) {
             $totalPoints = 0;
             $maxPoints = $questions->count() * 4; // Skala Likert 1-4 (max per soal = 4)
