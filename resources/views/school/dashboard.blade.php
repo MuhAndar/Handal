@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {{-- HEADER --}}
         <div class="mb-8 flex items-center gap-4">
@@ -15,11 +15,64 @@
             </div>
         </div>
 
-        {{-- LOGIKA TEMA --}}
+        {{-- LOGIKA TEMA & TIMELINE --}}
         @php
             $rankLabel = strtolower($currentSurvey->rank_label ?? '');
             $status = $surveyStatus ?? 'draft';
             $isVerified = in_array($status, ['verified', 'approved']);
+            $isSubmitted = ($status === 'submitted');
+            $isRejected = ($status === 'rejected');
+            $isSurveyFulfilled = ($school->student_respondents_count >= 10);
+
+            // Step states: 'completed' | 'active' | 'revision' | 'pending'
+            $step1State = ($isSubmitted || $isVerified) ? 'completed' : ($isRejected ? 'revision' : 'active');
+            $step2State = $isVerified ? 'completed' : ($isSubmitted ? 'active' : ($isRejected ? 'revision' : 'pending'));
+            $step3State = $isSurveyFulfilled ? 'completed' : ($isVerified ? 'active' : 'pending');
+            $step4State = ($isVerified && $isSurveyFulfilled) ? 'completed' : 'pending';
+
+            $timelineSteps = [
+                [
+                    'num' => 1,
+                    'title' => 'Asesmen Mandiri (70%)',
+                    'desc' => $step1State === 'completed'
+                        ? 'Asesmen telah dikirim ke validator.'
+                        : ($isRejected ? 'Perlu perbaikan sesuai catatan validator.' : 'Lengkapi & kirim instrumen sekolah.'),
+                    'state' => $step1State,
+                    'href' => in_array($step1State, ['active', 'revision']) ? route('school.survey.start') : null,
+                    'cta' => $isRejected ? 'Perbaiki Sekarang' : ($status === 'draft' ? 'Lanjutkan Pengisian' : 'Mulai Pengisian'),
+                ],
+                [
+                    'num' => 2,
+                    'title' => 'Verifikasi Validator',
+                    'desc' => $step2State === 'completed'
+                        ? 'Asesmen mandiri telah disahkan.'
+                        : ($step2State === 'active' ? 'Sedang ditinjau oleh tim validator.' : ($step2State === 'revision' ? 'Menunggu perbaikan dari sekolah.' : 'Menunggu asesmen dikirim.')),
+                    'state' => $step2State,
+                    'href' => null,
+                    'cta' => null,
+                ],
+                [
+                    'num' => 3,
+                    'title' => 'Survei Siswa (30%)',
+                    'desc' => $step3State === 'completed'
+                        ? "Kuorum terpenuhi ({$school->student_respondents_count} responden)."
+                        : "Responden saat ini: {$school->student_respondents_count}/10 siswa.",
+                    'state' => $step3State,
+                    'href' => '#student-survey-section',
+                    'cta' => null,
+                ],
+                [
+                    'num' => 4,
+                    'title' => 'Indeks HANDAL Resmi',
+                    'desc' => $step4State === 'completed'
+                        ? 'Skor komposit & peringkat resmi terbit.'
+                        : 'Terbit setelah Asesmen & Survei Siswa selesai.',
+                    'state' => $step4State,
+                    'href' => ($step4State === 'completed' && $currentSurvey) ? route('school.survey.result', $currentSurvey->id) : null,
+                    'cta' => ($step4State === 'completed' && $currentSurvey) ? 'Lihat Rincian' : null,
+                ],
+            ];
+            $completedStepsCount = collect($timelineSteps)->where('state', 'completed')->count();
 
             $shineEffect =
                 '<div class="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[25deg] transition-all duration-1000 group-hover/shine:left-[200%]"></div>';
@@ -97,6 +150,110 @@
                 }
             }
         @endphp
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            {{-- KOLOM KIRI: TIMELINE ALUR EVALUASI SEKOLAH --}}
+            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                    <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600 block">Alur Evaluasi</span>
+                            <h2 class="text-base font-black text-slate-800">Tahapan Sekolah</h2>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700 border border-slate-200">
+                            {{ $completedStepsCount }}/4 Selesai
+                        </span>
+                    </div>
+
+                    <div class="relative space-y-4">
+                        @foreach ($timelineSteps as $idx => $step)
+                            @php
+                                $st = $step['state'];
+                                $isLast = $idx === count($timelineSteps) - 1;
+                            @endphp
+                            <div class="relative flex gap-3.5 {{ $st === 'pending' ? 'opacity-55' : '' }}">
+                                {{-- Garis penghubung vertikal --}}
+                                @if (!$isLast)
+                                    <div class="absolute left-[15px] top-9 bottom-[-16px] w-0.5
+                                        {{ $st === 'completed' ? 'bg-slate-700' : ($st === 'active' ? 'bg-blue-300' : 'bg-slate-200') }}">
+                                    </div>
+                                @endif
+
+                                {{-- Node lingkaran step --}}
+                                <div class="relative z-10 flex-shrink-0 mt-0.5">
+                                    @if ($st === 'completed')
+                                        <div class="w-8 h-8 rounded-full bg-slate-800 text-emerald-400 flex items-center justify-center shadow-sm border border-slate-700">
+                                            <i class="bi bi-check-lg text-base font-bold"></i>
+                                        </div>
+                                    @elseif ($st === 'active')
+                                        <span class="absolute inset-0 rounded-full bg-blue-500 animate-ping opacity-40"></span>
+                                        <div class="relative w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-xs shadow-md ring-4 ring-blue-500/20">
+                                            {{ $step['num'] }}
+                                        </div>
+                                    @elseif ($st === 'revision')
+                                        <span class="absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-45"></span>
+                                        <div class="relative w-8 h-8 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center font-black text-xs shadow-md ring-4 ring-amber-400/25">
+                                            <i class="bi bi-exclamation-lg"></i>
+                                        </div>
+                                    @else
+                                        <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-xs">
+                                            {{ $step['num'] }}
+                                        </div>
+                                    @endif
+                                </div>
+
+                                {{-- Konten step --}}
+                                <div class="flex-1 rounded-2xl p-3.5 border transition-all
+                                    {{ $st === 'completed'
+                                        ? 'bg-slate-100/90 border-slate-300/80'
+                                        : ($st === 'active'
+                                            ? 'bg-blue-50/80 border-blue-300 shadow-sm'
+                                            : ($st === 'revision'
+                                                ? 'bg-amber-50/90 border-amber-300 shadow-sm'
+                                                : 'bg-slate-50/60 border-slate-200/70')) }}">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <h3 class="text-sm font-extrabold {{ $st === 'pending' ? 'text-slate-400' : ($st === 'active' ? 'text-blue-900' : ($st === 'revision' ? 'text-amber-900' : 'text-slate-800')) }}">
+                                            {{ $step['title'] }}
+                                        </h3>
+                                        @if ($st === 'completed')
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300 flex-shrink-0">
+                                                Selesai
+                                            </span>
+                                        @elseif ($st === 'active')
+                                            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white flex-shrink-0">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Aktif
+                                            </span>
+                                        @elseif ($st === 'revision')
+                                            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 flex-shrink-0">
+                                                Revisi
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <p class="text-xs leading-relaxed {{ $st === 'pending' ? 'text-slate-400' : 'text-slate-600' }}">
+                                        {{ $step['desc'] }}
+                                    </p>
+                                    @if ($step['href'] && $step['cta'])
+                                        <a href="{{ $step['href'] }}"
+                                            class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition-colors
+                                            {{ $st === 'revision'
+                                                ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                                : ($st === 'completed'
+                                                    ? 'bg-slate-800 hover:bg-slate-900 text-white'
+                                                    : 'bg-blue-600 hover:bg-blue-700 text-white') }}">
+                                            <span>{{ $step['cta'] }}</span>
+                                            <i class="bi bi-arrow-right"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </aside>
+
+            {{-- KOLOM KANAN: KONTEN UTAMA DASHBOARD --}}
+            <div class="lg:col-span-8 min-w-0">
 
         {{-- BANNER STATUS --}}
         <div
@@ -265,7 +422,7 @@
         @endif
 
         {{-- KARTU RINGKASAN SURVEI SISWA (BOBOT 30% - DIKELOLA VALIDATOR) --}}
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10 overflow-hidden">
+        <div id="student-survey-section" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10 overflow-hidden scroll-mt-24">
             
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
                 <div class="flex items-start gap-4">
@@ -277,7 +434,11 @@
                             <span class="px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
                                 Instrumen Survei Siswa (30%)
                             </span>
-                            @if ($school->is_student_survey_open)
+                            @if (!$isVerified)
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">
+                                    <i class="bi bi-lock-fill mr-1"></i> Terkunci (Menunggu Verifikasi Asesmen)
+                                </span>
+                            @elseif ($school->is_student_survey_open)
                                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold flex items-center gap-1">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Dibuka
                                 </span>
@@ -522,6 +683,9 @@
                     </p>
                 </div>
             @endif
+        </div>
+
+            </div>
         </div>
 
     </div>

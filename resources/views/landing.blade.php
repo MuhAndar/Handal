@@ -12,16 +12,13 @@
     {{-- FLOATING QUICK NAVIGATION DOCK (RESPONSIF & ADAPTIF UNTUK LAPTOP & DESKTOP) --}}
     <aside id="floating-quick-nav"
            class="fixed left-2 sm:left-3 2xl:left-6 top-1/2 -translate-y-1/2 z-40 hidden md:block transition-all duration-500 ease-out opacity-0 pointer-events-none -translate-x-6">
-        <div class="bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-2xl shadow-blue-500/15 rounded-2xl p-1.5 2xl:p-2.5 w-12 2xl:w-48 transition-all duration-300 group/nav hover:w-48 hover:shadow-blue-500/25">
+        <div class="bg-white/95 backdrop-blur-xl border border-slate-300/80 shadow-xl shadow-slate-900/10 rounded-2xl p-2 w-[52px] 2xl:w-48 transition-all duration-300 group/nav hover:w-48 hover:shadow-blue-500/20">
             
             {{-- Header Navigasi --}}
-            <div class="hidden 2xl:flex px-2 py-1.5 mb-1.5 items-center justify-between border-b border-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 group-hover/nav:flex">
+            <div class="hidden 2xl:flex px-2 py-1.5 mb-1.5 items-center border-b border-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 group-hover/nav:flex">
                 <span class="flex items-center gap-1.5 text-blue-600 truncate">
                     <i class="bi bi-compass-fill"></i> Navigasi Halaman
                 </span>
-                <a href="#hero-top" class="text-slate-400 hover:text-blue-600 transition-colors" title="Kembali ke atas">
-                    <i class="bi bi-arrow-up"></i>
-                </a>
             </div>
 
             <nav class="space-y-1.5 text-xs font-semibold">
@@ -29,8 +26,8 @@
                 <a href="#peta-sebaran"
                    data-nav-target="peta-sebaran"
                    title="Peta Sebaran"
-                   class="quick-nav-item flex items-center gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
-                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
+                   class="quick-nav-item flex items-center justify-center 2xl:justify-start group-hover/nav:justify-start gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50/70 dark:hover:bg-slate-800 transition-all">
+                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
                         <i class="bi bi-geo-alt-fill"></i>
                     </span>
                     <span class="hidden 2xl:inline truncate group-hover/nav:inline">Peta Sebaran</span>
@@ -40,8 +37,8 @@
                 <a href="#tabel-pemeringkatan"
                    data-nav-target="tabel-pemeringkatan"
                    title="Tabel Peringkat"
-                   class="quick-nav-item flex items-center gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
-                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
+                   class="quick-nav-item flex items-center justify-center 2xl:justify-start group-hover/nav:justify-start gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50/70 dark:hover:bg-slate-800 transition-all">
+                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
                         <i class="bi bi-trophy-fill"></i>
                     </span>
                     <span class="hidden 2xl:inline truncate group-hover/nav:inline">Tabel Peringkat</span>
@@ -51,8 +48,8 @@
                 <a href="#definisi-metodologi"
                    data-nav-target="definisi-metodologi"
                    title="Metodologi"
-                   class="quick-nav-item flex items-center gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
-                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
+                   class="quick-nav-item flex items-center justify-center 2xl:justify-start group-hover/nav:justify-start gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50/70 dark:hover:bg-slate-800 transition-all">
+                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
                         <i class="bi bi-diagram-3-fill"></i>
                     </span>
                     <span class="hidden 2xl:inline truncate group-hover/nav:inline">Metodologi</span>
@@ -62,20 +59,21 @@
                 <a href="#dasar-hukum"
                    data-nav-target="dasar-hukum"
                    title="Dasar Hukum"
-                   class="quick-nav-item flex items-center gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
-                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
+                   class="quick-nav-item flex items-center justify-center 2xl:justify-start group-hover/nav:justify-start gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50/70 dark:hover:bg-slate-800 transition-all">
+                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
                         <i class="bi bi-shield-check"></i>
                     </span>
                     <span class="hidden 2xl:inline truncate group-hover/nav:inline">Dasar Hukum</span>
                 </a>
 
-                {{-- Tombol Ke Atas Khusus Laptop --}}
+                {{-- Item 5: Kembali ke Atas (Konsisten di posisi bawah pada minimize & maximize) --}}
                 <a href="#hero-top"
                    title="Kembali ke Atas"
-                   class="2xl:hidden group-hover/nav:hidden flex items-center justify-center p-1.5 rounded-xl text-slate-400 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-slate-50 text-slate-400 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
+                   class="flex items-center justify-center 2xl:justify-start group-hover/nav:justify-start gap-2.5 p-1.5 2xl:px-2.5 2xl:py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50/70 dark:hover:bg-slate-800 transition-all border-t border-slate-200/70 dark:border-slate-700/70 pt-2 mt-2">
+                    <span class="w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors">
                         <i class="bi bi-arrow-up"></i>
                     </span>
+                    <span class="hidden 2xl:inline truncate group-hover/nav:inline">Ke Atas</span>
                 </a>
             </nav>
         </div>
@@ -83,9 +81,9 @@
 
     <div class="relative w-full overflow-hidden">
 
-        <div class="absolute inset-0 bg-gradient-to-b from-blue-50 via-white to-slate-50 -z-30"></div>
+        <div class="landing-bg-canvas absolute inset-0 bg-gradient-to-b from-blue-100/45 via-slate-200/80 to-slate-200/80 -z-30"></div>
 
-        <div class="absolute inset-0 -z-20 opacity-30 pointer-events-none"
+        <div class="absolute inset-0 -z-20 opacity-30 dark:opacity-10 pointer-events-none"
             style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 32px 32px;">
         </div>
 
@@ -97,7 +95,7 @@
             class="absolute bottom-0 -left-20 w-[500px] h-[500px] bg-cyan-300/30 rounded-full blur-[100px] -z-20 mix-blend-multiply">
         </div>
 
-        <div class="absolute -top-10 -left-10 w-[600px] opacity-20 -z-20 pointer-events-none mix-blend-multiply">
+        <div class="absolute -top-10 -left-10 w-[600px] opacity-20 -z-20 pointer-events-none">
             <img src="{{ asset('img/1.png') }}" class="w-full" alt="Pattern">
         </div>
         <div class="hidden lg:block absolute top-20 left-24 -z-10 animate-[bounce_4s_infinite]">
@@ -167,7 +165,7 @@
 
             <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-28">
                 <div
-                    class="group relative bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+                    class="group relative bg-white p-8 md:p-10 rounded-[2.5rem] shadow-lg shadow-slate-300/40 border border-slate-200/90 hover:-translate-y-2 transition-all duration-300 overflow-hidden">
                     <div
                         class="absolute -right-12 -bottom-12 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
                         <i class="bi bi-pencil-square text-[10rem] text-blue-600 -rotate-12"></i>
@@ -199,7 +197,7 @@
                 </div>
 
                 <div
-                    class="group relative bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+                    class="group relative bg-white p-8 md:p-10 rounded-[2.5rem] shadow-lg shadow-slate-300/40 border border-slate-200/90 hover:-translate-y-2 transition-all duration-300 overflow-hidden">
                     <div
                         class="absolute -right-12 -bottom-12 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
                         <i class="bi bi-trophy-fill text-[10rem] text-emerald-600 rotate-12"></i>
@@ -227,15 +225,9 @@
                     
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                         <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2">
-                                <i class="bi bi-geo-alt-fill text-rose-500"></i> Pemetaan Geografis Digital
-                            </div>
                             <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
                                 Peta Sebaran Sekolah Aman Digital
                             </h3>
-                            <p class="text-slate-500 text-sm mt-1">
-                                Batas administratif resmi Provinsi Sulawesi Selatan & titik koordinat sekolah terverifikasi di Kota Makassar.
-                            </p>
                         </div>
 
                         <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold text-slate-600 self-start md:self-auto">
@@ -384,7 +376,7 @@
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
                                     <template x-for="(school, index) in filteredSchools" :key="school.id">
-                                        <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-colors">
                                             <td class="px-4 py-4 text-center font-bold whitespace-nowrap">
                                                 <template x-if="index === 0">
                                                     <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-700 font-extrabold shadow-xs">🥇</span>
@@ -417,7 +409,7 @@
                                                 <span class="text-[10px] text-slate-400 block whitespace-nowrap" x-text="'(' + school.student_respondents_count + ' responden)'"></span>
                                             </td>
                                             <td class="px-4 py-4 text-center whitespace-nowrap">
-                                                <span class="inline-block px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 font-extrabold text-sm border border-emerald-200 whitespace-nowrap shadow-2xs"
+                                                <span class="inline-block px-3 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-extrabold text-sm border border-emerald-200 dark:border-emerald-700/60 whitespace-nowrap shadow-2xs"
                                                       x-text="Number(school.current_score).toFixed(1)"></span>
                                             </td>
                                             <td class="px-5 py-4 text-center whitespace-nowrap">
@@ -627,10 +619,6 @@
 
                 <div class="mt-20 mb-20">
                     <div class="text-center mb-16 px-4">
-                        <span
-                            class="inline-block py-1 px-3 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-bold tracking-wider uppercase mb-4">
-                            Dokumentasi Kegiatan
-                        </span>
                         <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6">
                             Jejak Langkah <span
                                 class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">HANDAL</span>
@@ -815,11 +803,11 @@
                 },
                 getTierClass(score) {
                     const s = parseFloat(score);
-                    if (s >= 86) return 'bg-cyan-50 text-cyan-700 border-cyan-200';
-                    if (s >= 76) return 'bg-blue-50 text-blue-700 border-blue-200';
-                    if (s >= 51) return 'bg-amber-50 text-amber-700 border-amber-200';
-                    if (s >= 31) return 'bg-slate-100 text-slate-700 border-slate-200';
-                    return 'bg-rose-50 text-rose-700 border-rose-200';
+                    if (s >= 86) return 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-700/60';
+                    if (s >= 76) return 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700/60';
+                    if (s >= 51) return 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700/60';
+                    if (s >= 31) return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+                    return 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-700/60';
                 },
                 getTierName(score) {
                     const s = parseFloat(score);
@@ -1180,16 +1168,16 @@
                                 item.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-500/20');
                                 item.classList.remove('text-slate-600', 'hover:bg-blue-50/70', 'hover:text-blue-600');
                                 if (iconBox) {
-                                    iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs flex-shrink-0 transition-colors';
+                                    iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-transparent text-white flex items-center justify-center text-xs flex-shrink-0 transition-colors';
                                 }
                             } else {
                                 item.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-500/20');
                                 item.classList.add('text-slate-600', 'hover:bg-blue-50/70', 'hover:text-blue-600');
                                 if (iconBox) {
-                                    if (target === 'peta-sebaran') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
-                                    else if (target === 'tabel-pemeringkatan') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
-                                    else if (target === 'definisi-metodologi') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
-                                    else if (target === 'dasar-hukum') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
+                                    if (target === 'peta-sebaran') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
+                                    else if (target === 'tabel-pemeringkatan') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
+                                    else if (target === 'definisi-metodologi') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
+                                    else if (target === 'dasar-hukum') iconBox.className = 'w-7 h-7 2xl:w-6 2xl:h-6 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center text-xs flex-shrink-0 transition-colors';
                                 }
                             }
                         });

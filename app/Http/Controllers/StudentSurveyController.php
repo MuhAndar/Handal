@@ -20,8 +20,12 @@ class StudentSurveyController extends Controller
     {
         $school = School::where('survey_code', $code)->firstOrFail();
 
-        // Cek apakah survei sedang dibuka oleh pihak sekolah
-        if (!$school->is_student_survey_open) {
+        $hasVerifiedAssessment = $school->surveys()
+            ->whereIn('status', ['verified', 'approved'])
+            ->exists();
+
+        // Survei hanya terbuka jika asesmen mandiri sudah diverifikasi validator & survei siswa dibuka
+        if (!$school->is_student_survey_open || !$hasVerifiedAssessment) {
             return view('student_survey.closed', compact('school'));
         }
 
@@ -39,9 +43,13 @@ class StudentSurveyController extends Controller
     {
         $school = School::where('survey_code', $code)->firstOrFail();
 
-        if (!$school->is_student_survey_open) {
+        $hasVerifiedAssessment = $school->surveys()
+            ->whereIn('status', ['verified', 'approved'])
+            ->exists();
+
+        if (!$school->is_student_survey_open || !$hasVerifiedAssessment) {
             return redirect()->route('student.survey.show', $code)
-                ->with('error', 'Survei untuk sekolah ini saat ini sedang ditutup.');
+                ->with('error', 'Survei untuk sekolah ini saat ini sedang ditutup atau asesmen mandiri belum diverifikasi.');
         }
 
         $cookieName = 'survey_submitted_' . $school->id;
@@ -152,6 +160,17 @@ class StudentSurveyController extends Controller
         }
 
         $school = School::findOrFail($schoolId);
+
+        if (!$school->is_student_survey_open) {
+            $hasVerifiedAssessment = $school->surveys()
+                ->whereIn('status', ['verified', 'approved'])
+                ->exists();
+
+            if (!$hasVerifiedAssessment) {
+                return back()->with('error', "Survei siswa untuk {$school->name} belum dapat dibuka sebelum Asesmen Mandiri diselesaikan dan diverifikasi oleh tim validator.");
+            }
+        }
+
         $school->is_student_survey_open = !$school->is_student_survey_open;
         $school->save();
 

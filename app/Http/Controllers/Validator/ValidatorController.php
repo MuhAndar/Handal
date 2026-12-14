@@ -28,7 +28,12 @@ class ValidatorController extends Controller
             ->latest('revision_requested_at')
             ->get();
 
-        $schools = \App\Models\School::with('user')->orderBy('name')->get();
+        $schools = \App\Models\School::with('user')
+            ->withExists(['surveys as has_verified_assessment' => function ($q) {
+                $q->whereIn('status', ['verified', 'approved']);
+            }])
+            ->orderBy('name')
+            ->get();
 
         return view('validator.dashboard', compact('registrations', 'submittedSurveys', 'revisionRequests', 'schools'));
     }

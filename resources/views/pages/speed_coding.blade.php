@@ -51,8 +51,8 @@
                     :class="selectedYear === '2025' ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold shadow-lg shadow-blue-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-800/80'">
                     <i class="bi bi-trophy-fill text-amber-300" x-show="selectedYear === '2025'"></i>
                     <span>Batch 1 (Edisi 2025)</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase"
-                          :class="selectedYear === '2025' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'">
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase"
+                          :class="selectedYear === '2025' ? 'bg-slate-950/35 text-white border border-white/25' : 'bg-slate-800 text-slate-400'">
                         Tahun Lalu
                     </span>
                 </button>
@@ -66,7 +66,7 @@
                     <span>Batch 2 (Edisi 2026)</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase"
                           :class="selectedYear === '2026' ? 'bg-slate-950 text-amber-300' : 'bg-slate-800 text-slate-400'">
-                        <span x-text="activeCompetition.is_published ? 'Terbaru' : 'Coming Soon'"></span>
+                        <span x-text="competitions['2026']?.is_published ? 'Terbaru' : 'Coming Soon'"></span>
                     </span>
                 </button>
 
@@ -432,7 +432,7 @@
                                 <span class="text-xs px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 font-bold" x-text="activeCompetition.batch_name"></span>
                             </h3>
                             <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                                Dua kali pengerjaan tantangan terpisah: <strong>Babak Kualifikasi</strong> (<span x-text="activeCompetition.total_participants"></span> Peserta) dan <strong>Babak Final</strong> (<span x-text="activeCompetition.finalists_count"></span> Finalis). Kategori SD &amp; SMP bersaing bersama.
+                                Dua kali pengerjaan tantangan terpisah: <strong>Babak Kualifikasi</strong> (<span x-text="activeCompetition.total_participants"></span> Peserta) dan <strong>Babak Final</strong> (<span x-text="activeCompetition.finalists_count"></span> Finalis). Kategori SD &amp; SMP (Digabung).
                             </p>
                         </div>
 

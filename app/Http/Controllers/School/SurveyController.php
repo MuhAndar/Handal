@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Survey;
 use App\Models\SurveyAnswer;
 use App\Models\SurveyCategory;
+use App\Models\SurveyQuestionOption;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -39,10 +40,11 @@ class SurveyController extends Controller
     public function step($stepNumber)
     {
         $user = Auth::user();
-        $survey = Survey::where('school_id', $user->school->id)
-            ->where('year', date('Y'))
-            ->first();
-        if ($survey && !in_array($survey->status, ['draft', 'rejected'])) {
+        $survey = Survey::firstOrCreate(
+            ['school_id' => $user->school->id, 'year' => date('Y')],
+            ['status' => 'draft', 'total_score' => 0]
+        );
+        if (!in_array($survey->status, ['draft', 'rejected'])) {
             return redirect()->route('school.dashboard')
                 ->with('error', 'Akses ditolak. Survei sedang dikunci.');
         }
@@ -332,6 +334,67 @@ SVG;
         return response($svg, 200, [
             'Content-Type' => 'image/svg+xml; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ]);
+    }
+
+    /**
+     * Auto-save satu jawaban secara real-time saat memilih opsi agar progres tidak hilang.
+     */
+    public function autosave(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user || !$user->school) {
+            return response()->json(['saved' => false, 'message' => 'Profil sekolah tidak ditemukan.'], 403);
+        }
+
+        $validated = $request->validate([
+            'question_id'  => 'required|integer|exists:survey_questions,id',
+            'answer_value' => 'required|integer|exists:survey_question_options,id',
+        ]);
+
+        $isValidOption = SurveyQuestionOption::where('id', $validated['answer_value'])
+            ->where('question_id', $validated['question_id'])
+            ->exists();
+
+        if (!$isValidOption) {
+            return response()->json(['saved' => false, 'message' => 'Opsi jawaban tidak cocok dengan pertanyaan.'], 422);
+        }
+
+        $survey = Survey::firstOrCreate(
+            ['school_id' => $user->school->id, 'year' => date('Y')],
+            ['status' => 'draft', 'total_score' => 0]
+        );
+
+        if (!in_array($survey->status, ['draft', 'rejected'])) {
+            return response()->json(['saved' => false, 'message' => 'Survei sudah dikunci.'], 423);
+        }
+
+        $existingAnswer = SurveyAnswer::where('survey_id', $survey->id)
+            ->where('question_id', $validated['question_id'])
+            ->first();
+
+        $noteToSave = $existingAnswer ? $existingAnswer->validator_note : null;
+        $isRevised = $existingAnswer ? (bool) $existingAnswer->is_revised : false;
+
+        if (!empty($noteToSave) && $existingAnswer && $existingAnswer->answer_value != $validated['answer_value']) {
+            $isRevised = true;
+        }
+
+        SurveyAnswer::updateOrCreate(
+            [
+                'survey_id'   => $survey->id,
+                'question_id' => $validated['question_id'],
+            ],
+            [
+                'answer_value'   => $validated['answer_value'],
+                'validator_note' => $noteToSave,
+                'is_revised'     => $isRevised,
+            ]
+        );
+
+        return response()->json([
+            'saved' => true,
+            'saved_at' => now()->format('H:i:s'),
         ]);
     }
 }

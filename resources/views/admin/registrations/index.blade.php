@@ -18,9 +18,6 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
                     <i class="bi bi-hourglass-split text-amber-600"></i> Antrean Validator: {{ $pendingRegistrations->count() }}
                 </span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-xs font-bold">
-                    <i class="bi bi-envelope-check-fill text-slate-500"></i> SMTP: {{ config('mail.mailers.smtp.host') }}:{{ config('mail.mailers.smtp.port') }}
-                </span>
             </div>
         </div>
 

@@ -19,22 +19,31 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-category-fade">
 
-        {{-- TOP BREADCRUMB & PROGRESS BAR --}}
-        <div class="mb-8 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        {{-- TOP BREADCRUMB & PROGRESS BAR (STICKY) --}}
+        <div class="sticky top-20 z-30 mb-8 bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-md">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
                         Kategori {{ $currentStep }} dari {{ $totalSteps }}
                     </span>
-                    <h1 class="text-xl sm:text-2xl font-black text-slate-800">{{ $category->name }}</h1>
+                    <h1 class="text-lg sm:text-xl font-black text-slate-800">{{ $category->name }}</h1>
                 </div>
-                <div class="text-xs font-bold text-slate-500">
-                    Progres Keseluruhan: <span class="text-blue-600 font-extrabold">{{ round(($currentStep / $totalSteps) * 100) }}%</span> Selesai
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span id="autosave-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="bi bi-cloud-check-fill"></i> Tersimpan otomatis
+                    </span>
+                    <div class="text-xs font-bold text-slate-500">
+                        Progres Keseluruhan: <span class="text-blue-600 font-extrabold">{{ round(($currentStep / $totalSteps) * 100) }}%</span> Selesai
+                    </div>
+                    <button type="button" onclick="saveDraftAndExit()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors">
+                        <i class="bi bi-save2-fill"></i> Simpan Draft
+                    </button>
                 </div>
             </div>
 
-            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200/60">
-                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-2 rounded-full transition-all duration-500 shadow-sm"
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden p-0.5 border border-slate-200/60">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-1.5 rounded-full transition-all duration-500 shadow-sm"
                     style="width: {{ ($currentStep / $totalSteps) * 100 }}%"></div>
             </div>
         </div>
@@ -197,25 +206,8 @@
                 </form>
             </div>
 
-            {{-- KOLOM KANAN: FLOATING STICKY QUESTION JUMP-NAVIGATOR (4 COLUMNS) --}}
-            <div class="lg:col-span-4 sticky top-24 space-y-5">
-
-                {{-- BANNER INDIKATOR KATEGORI AKTIF SAAT INI --}}
-                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-2xl p-4 shadow-md border border-blue-500/40">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[10px] font-black uppercase tracking-widest text-blue-100 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-                            Sedang Mengisi Kategori {{ $currentStep }}/{{ $totalSteps }}
-                        </span>
-                        <button type="button" onclick="saveDraftAndExit()"
-                            class="text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg transition-colors">
-                            <i class="bi bi-save2 mr-1"></i> Simpan Draft
-                        </button>
-                    </div>
-                    <h3 class="text-sm font-black leading-snug text-white">
-                        {{ $category->name }}
-                    </h3>
-                </div>
+            {{-- KOLOM KANAN: QUESTION JUMP-NAVIGATOR (4 COLUMNS) --}}
+            <div class="lg:col-span-4 space-y-5">
 
                 {{-- KARTU 1: PETA NOMOR SOAL KATEGORI INI --}}
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-md p-5 sm:p-6">
@@ -361,24 +353,26 @@
                     </div>
                 @endif
 
-                {{-- KARTU 3: TOMBOL SUBMIT CEPAT / KUMPULKAN ASESMEN (SATU-SATUNYA TOMBOL SUBMIT LANGSUNG) --}}
-                <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-5 shadow-xl border border-slate-800">
-                    <div class="flex items-center gap-2.5 mb-2">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-base">
-                            <i class="bi bi-send-check-fill"></i>
-                        </div>
-                        <h4 class="text-sm font-black uppercase tracking-wide">Pengumpulan Asesmen</h4>
-                    </div>
-                    <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+            </div>
+        </div>
+
+        {{-- KARTU PENGUMPULAN ASESMEN DI BAGIAN BAWAH --}}
+        <div class="mt-10 bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="flex items-start gap-3.5 max-w-2xl">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg flex-shrink-0 mt-0.5">
+                    <i class="bi bi-send-check-fill"></i>
+                </div>
+                <div>
+                    <h4 class="text-sm font-black uppercase tracking-wide mb-1">Pengumpulan Asesmen</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
                         Jika Anda sudah selesai mengisi indikator atau menyelesaikan revisi yang diminta validator, Anda dapat langsung mengumpulkan seluruh asesmen sekarang tanpa harus membuka kategori terakhir.
                     </p>
-                    <button type="button" onclick="directSubmitSurvey()"
-                        class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-sm shadow-lg shadow-emerald-900/40 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                        <i class="bi bi-check2-circle text-lg"></i> Langsung Kumpulkan Asesmen
-                    </button>
                 </div>
-
             </div>
+            <button type="button" onclick="directSubmitSurvey()"
+                class="w-full md:w-auto flex-shrink-0 py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-sm shadow-lg shadow-emerald-900/40 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                <i class="bi bi-check2-circle text-lg"></i> Langsung Kumpulkan Asesmen
+            </button>
         </div>
     </div>
 
@@ -460,6 +454,48 @@
                 if (navBtn) {
                     navBtn.className = "h-11 rounded-xl font-black text-xs flex flex-col items-center justify-center transition-all relative group bg-blue-600 text-white shadow-xs hover:bg-blue-700";
                     navBtn.innerHTML = `<span>#${qNum}</span><i class="bi bi-check-lg text-[10px] -mt-0.5"></i>`;
+                }
+            }
+
+            // Auto-save real-time ke server agar progres aman saat refresh/back/mati lampu
+            const selectedRadio = document.querySelector(`input[name="answers[${questionId}]"]:checked`);
+            if (selectedRadio) {
+                autosaveAnswer(questionId, selectedRadio.value);
+            }
+        }
+
+        async function autosaveAnswer(questionId, answerValue) {
+            const statusEl = document.getElementById('autosave-status');
+            if (statusEl) {
+                statusEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200';
+                statusEl.innerHTML = '<i class="bi bi-arrow-repeat animate-spin"></i> Menyimpan...';
+            }
+
+            try {
+                const res = await fetch('{{ route('school.survey.autosave') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question_id: questionId,
+                        answer_value: answerValue
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.saved && statusEl) {
+                    statusEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    statusEl.innerHTML = `<i class="bi bi-cloud-check-fill"></i> Tersimpan (${data.saved_at})`;
+                } else if (statusEl) {
+                    statusEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+                    statusEl.innerHTML = '<i class="bi bi-exclamation-circle-fill"></i> Gagal auto-simpan';
+                }
+            } catch (e) {
+                if (statusEl) {
+                    statusEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+                    statusEl.innerHTML = '<i class="bi bi-wifi-off"></i> Offline (belum tersimpan)';
                 }
             }
         }

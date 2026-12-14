@@ -59,7 +59,7 @@
 
                 <div class="mb-8 text-center lg:text-left">
                     <img class="h-14 w-auto mb-6 mx-auto lg:mx-0 lg:hidden drop-shadow-sm"
-                        src="{{ asset('img/Handal 8.png') }}" alt="Handal Logo">
+                        src="{{ asset('img/logo_handal_shield_transparent.png') }}" alt="Handal Logo">
                     <h2 class="text-3xl font-black text-slate-800 tracking-tight">Selamat Datang</h2>
                     <p class="mt-2 text-sm text-slate-500 font-medium">
                         Masuk ke panel admin sekolah.

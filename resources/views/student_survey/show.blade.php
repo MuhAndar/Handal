@@ -20,7 +20,7 @@
     <header class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-40">
         <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <img src="{{ asset('img/Handal 8.png') }}" alt="Logo Handal" class="h-8 w-auto">
+                <img src="{{ asset('img/logo_handal_shield_transparent.png') }}" alt="Logo Handal" class="h-9 w-auto object-contain">
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest pl-2 border-l border-slate-200">Survei Siswa</span>
             </div>
             <span class="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-200">

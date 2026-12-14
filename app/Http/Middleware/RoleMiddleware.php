@@ -14,6 +14,14 @@ class RoleMiddleware
         if (!Auth::check()) {
             return redirect()->route('login');
         }
+        if (Auth::user()->status !== 'active') {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun Anda sedang dinonaktifkan. Silakan hubungi administrator.',
+            ]);
+        }
         if (Auth::user()->role !== $role) {
             abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
         }

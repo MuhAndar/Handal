@@ -179,29 +179,35 @@
                             <th class="px-6 py-4 text-xs font-bold text-indigo-900 uppercase">Sekolah</th>
                             <th class="px-6 py-4 text-xs font-bold text-indigo-900 uppercase text-center">Responden</th>
                             <th class="px-6 py-4 text-xs font-bold text-indigo-900 uppercase text-center">Status Survei</th>
-                            <th class="px-6 py-4 text-xs font-bold text-indigo-900 uppercase">Tautan Kuesioner</th>
-                            <th class="px-6 py-4 text-xs font-bold text-indigo-900 uppercase text-right">Aksi & QR</th>
+                            <th class="px-6 py-4 text-xs font-bold text-indigo-900 uppercase">Tautan &amp; Aksi Kuesioner</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse ($schools ?? [] as $school)
                             @php
-                                $surveyUrl = $school->survey_code ? route('student.survey.show', $school->survey_code) : null;
+                                $isVerifiedAssessment = (bool) ($school->has_verified_assessment ?? false);
+                                $isSurveyActuallyOpen = $isVerifiedAssessment && $school->is_student_survey_open;
+                                $surveyUrl = ($isVerifiedAssessment && $school->survey_code) ? route('student.survey.show', $school->survey_code) : null;
                             @endphp
                             <tr class="hover:bg-slate-50 transition-colors validator-school-row"
                                 data-search="{{ strtolower($school->name . ' ' . $school->npsn) }}">
-                                <td class="px-6 py-4">
+                                <td class="px-6 py-4 align-top">
                                     <p class="font-bold text-slate-800 text-sm">{{ $school->name }}</p>
                                     <p class="text-xs text-slate-500 font-mono">{{ $school->jenjang }} &bull; NPSN: {{ $school->npsn }}</p>
                                 </td>
-                                <td class="px-6 py-4 text-center">
+                                <td class="px-6 py-4 text-center align-top">
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold {{ $school->student_respondents_count >= 10 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700' }}">
                                         {{ $school->student_respondents_count }} Siswa
                                     </span>
                                     <span class="block text-[11px] text-slate-400 mt-0.5">Skor: {{ number_format($school->student_survey_score, 1) }}</span>
                                 </td>
-                                <td class="px-6 py-4 text-center">
-                                    @if ($school->is_student_survey_open)
+                                <td class="px-6 py-4 text-center align-top">
+                                    @if (!$isVerifiedAssessment)
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold"
+                                            title="Asesmen mandiri harus diverifikasi terlebih dahulu">
+                                            <i class="bi bi-lock-fill"></i> Terkunci
+                                        </span>
+                                    @elseif ($isSurveyActuallyOpen)
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
                                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Dibuka
                                         </span>
@@ -211,59 +217,67 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4">
-                                    @if ($surveyUrl)
-                                        <div class="flex items-center gap-1.5 max-w-xs">
-                                            <input type="text" readonly value="{{ $surveyUrl }}"
-                                                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-slate-600">
-                                            <button type="button"
-                                                onclick="copyValidatorSurveyLink('{{ $surveyUrl }}', this)"
-                                                title="Salin Tautan"
-                                                class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs border border-indigo-200 flex-shrink-0 transition-colors">
-                                                <i class="bi bi-clipboard"></i>
-                                            </button>
+                                <td class="px-6 py-4 align-top min-w-[320px]">
+                                    @if (!$isVerifiedAssessment)
+                                        <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-500 flex items-center gap-2">
+                                            <i class="bi bi-info-circle text-amber-500 flex-shrink-0"></i>
+                                            <span>Menunggu Asesmen Mandiri sekolah selesai &amp; diverifikasi validator.</span>
                                         </div>
                                     @else
-                                        <span class="text-xs text-slate-400 italic">Belum ada kode</span>
+                                        <div class="space-y-2.5">
+                                            @if ($surveyUrl)
+                                                <div class="flex items-center gap-1.5">
+                                                    <input type="text" readonly value="{{ $surveyUrl }}"
+                                                        class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono text-slate-600">
+                                                    <button type="button"
+                                                        onclick="copyValidatorSurveyLink('{{ $surveyUrl }}', this)"
+                                                        title="Salin Tautan"
+                                                        class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs border border-indigo-200 flex-shrink-0 transition-colors inline-flex items-center gap-1">
+                                                        <i class="bi bi-clipboard"></i> Salin
+                                                    </button>
+                                                </div>
+                                            @else
+                                                <span class="text-xs text-slate-400 italic block">Belum ada kode survei</span>
+                                            @endif
+
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <form action="{{ route('validator.student.survey.toggle', $school->id) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    <button type="submit"
+                                                        class="px-3 py-1.5 rounded-lg font-bold text-xs transition-all inline-flex items-center gap-1
+                                                        {{ $isSurveyActuallyOpen
+                                                            ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
+                                                            : 'bg-emerald-600 text-white hover:bg-emerald-700' }}">
+                                                        <i class="bi {{ $isSurveyActuallyOpen ? 'bi-pause-circle' : 'bi-play-circle-fill' }}"></i>
+                                                        {{ $isSurveyActuallyOpen ? 'Tutup Survei' : 'Buka Survei' }}
+                                                    </button>
+                                                </form>
+
+                                                <form action="{{ route('validator.student.survey.regenerate', $school->id) }}" method="POST" class="inline"
+                                                    onsubmit="event.preventDefault(); handalConfirmForm(this, 'Tautan lama dan QR Code sebelumnya tidak akan berlaku lagi. Terbitkan tautan baru untuk {{ addslashes($school->name) }}?', 'Terbitkan Tautan Baru?', 'warning');">
+                                                    @csrf
+                                                    <button type="submit"
+                                                        title="Generate Ulang Tautan Survei"
+                                                        class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-colors inline-flex items-center gap-1">
+                                                        <i class="bi bi-arrow-repeat"></i> Generate Ulang
+                                                    </button>
+                                                </form>
+
+                                                @if ($surveyUrl)
+                                                    <button type="button"
+                                                        onclick="openValidatorQrModal('{{ addslashes($school->name) }}', '{{ $school->npsn }}', '{{ $surveyUrl }}')"
+                                                        class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-colors inline-flex items-center gap-1">
+                                                        <i class="bi bi-qr-code"></i> QR Code
+                                                    </button>
+                                                @endif
+                                            </div>
+                                        </div>
                                     @endif
-                                </td>
-                                <td class="px-6 py-4 text-right">
-                                    <div class="inline-flex items-center gap-2 flex-wrap justify-end">
-                                        <form action="{{ route('validator.student.survey.toggle', $school->id) }}" method="POST" class="inline">
-                                            @csrf
-                                            <button type="submit"
-                                                class="px-3 py-1.5 rounded-lg font-bold text-xs transition-all inline-flex items-center gap-1
-                                                {{ $school->is_student_survey_open
-                                                    ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
-                                                    : 'bg-emerald-600 text-white hover:bg-emerald-700' }}">
-                                                <i class="bi {{ $school->is_student_survey_open ? 'bi-pause-circle' : 'bi-play-circle-fill' }}"></i>
-                                                {{ $school->is_student_survey_open ? 'Tutup' : 'Buka' }}
-                                            </button>
-                                        </form>
-
-                                        <form action="{{ route('validator.student.survey.regenerate', $school->id) }}" method="POST" class="inline"
-                                            onsubmit="event.preventDefault(); handalConfirmForm(this, 'Tautan lama dan QR Code sebelumnya tidak akan berlaku lagi. Terbitkan tautan baru untuk {{ addslashes($school->name) }}?', 'Terbitkan Tautan Baru?', 'warning');">
-                                            @csrf
-                                            <button type="submit"
-                                                title="Generate Ulang Tautan Survei"
-                                                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-colors inline-flex items-center gap-1">
-                                                <i class="bi bi-arrow-repeat"></i> Generate
-                                            </button>
-                                        </form>
-
-                                        @if ($surveyUrl)
-                                            <button type="button"
-                                                onclick="openValidatorQrModal('{{ addslashes($school->name) }}', '{{ $school->npsn }}', '{{ $surveyUrl }}')"
-                                                class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-colors inline-flex items-center gap-1">
-                                                <i class="bi bi-qr-code"></i> QR
-                                            </button>
-                                        @endif
-                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-6 py-10 text-center text-slate-400 text-sm">
+                                <td colspan="4" class="px-6 py-10 text-center text-slate-400 text-sm">
                                     Belum ada sekolah aktif yang terdaftar.
                                 </td>
                             </tr>

@@ -60,7 +60,7 @@
 
                 <div class="mb-8 text-center lg:text-left">
                     <img class="h-14 w-auto mb-6 mx-auto lg:mx-0 lg:hidden drop-shadow-sm"
-                        src="{{ asset('img/Handal 8.png') }}" alt="Handal Logo">
+                        src="{{ asset('img/logo_handal_shield_transparent.png') }}" alt="Handal Logo">
                     <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg border border-blue-100 mb-3">
                         <i class="bi bi-key-fill"></i> Aktivasi Akun Sekolah
                     </div>

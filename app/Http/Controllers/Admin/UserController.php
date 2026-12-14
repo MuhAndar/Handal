@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UserController extends Controller
 {
@@ -40,5 +43,45 @@ class UserController extends Controller
         ];
 
         return view('admin.users.index', compact('users', 'role', 'search', 'counts'));
+    }
+
+    public function resetPassword(User $user)
+    {
+        $newPassword = Str::random(10);
+        $user->update([
+            'password' => Hash::make($newPassword),
+        ]);
+
+        return back()->with('reset_password_result', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => $user->role,
+            'password' => $newPassword,
+        ]);
+    }
+
+    public function toggleStatus(User $user)
+    {
+        if ($user->id === Auth::id()) {
+            return back()->with('error', 'Anda tidak dapat menonaktifkan akun Anda sendiri.');
+        }
+
+        $newStatus = $user->status === 'active' ? 'inactive' : 'active';
+        $user->update(['status' => $newStatus]);
+
+        $label = $newStatus === 'active' ? 'diaktifkan' : 'dinonaktifkan';
+        return back()->with('success', "Akun {$user->name} berhasil {$label}.");
+    }
+
+    public function destroy(User $user)
+    {
+        if ($user->id === Auth::id()) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+        }
+
+        $name = $user->name;
+        $user->delete();
+
+        return back()->with('success', "Pengguna {$name} berhasil dihapus.");
     }
 }

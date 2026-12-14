@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\FooterSettingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\AuthController;
@@ -52,6 +53,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/survey/start', [SurveyController::class, 'start'])->name('survey.start');
         Route::get('/survey/step/{step}', [SurveyController::class, 'step'])->name('survey.step');
+        Route::post('/survey/autosave', [SurveyController::class, 'autosave'])->name('survey.autosave');
         Route::post('/survey/process/{step}', [SurveyController::class, 'process'])->name('survey.process');
         Route::get('/survey/result/{id}', [SurveyController::class, 'result'])->name('survey.result');
         Route::get('/survey/result/{id}/badge', [SurveyController::class, 'downloadBadge'])->name('survey.badge');
@@ -84,6 +86,12 @@ Route::middleware(['auth'])->group(function () {
             ->name('dashboard');
         Route::get('/users', [UserController::class, 'index'])
             ->name('users.index');
+        Route::post('/users/{user}/reset-password', [UserController::class, 'resetPassword'])
+            ->name('users.reset_password');
+        Route::post('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
+            ->name('users.toggle_status');
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])
+            ->name('users.destroy');
         Route::get('/registrations-verified', [RegistrationController::class, 'index'])
             ->name('registrations.index');
 
@@ -116,6 +124,8 @@ Route::middleware(['auth'])->group(function () {
             ->name('speed_coding.toggle_publish');
 
         Route::resource('categories', CategoryController::class);
+        Route::get('/footer-settings', [FooterSettingController::class, 'edit'])->name('footer.edit');
+        Route::put('/footer-settings', [FooterSettingController::class, 'update'])->name('footer.update');
         Route::resource('questions', QuestionController::class);
     });
 });

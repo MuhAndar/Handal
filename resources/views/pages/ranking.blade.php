@@ -23,10 +23,10 @@
 
                 {{-- Juara 2 --}}
                 <div
-                    class="order-2 md:order-1 bg-white rounded-2xl shadow-lg border border-slate-100 p-6 flex flex-col items-center relative transform hover:-translate-y-2 transition-all duration-300">
+                    class="order-2 md:order-1 bg-white rounded-2xl shadow-lg border border-slate-200/90 p-6 flex flex-col items-center relative transform hover:-translate-y-2 transition-all duration-300">
                     <div
-                        class="absolute -top-5 w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center border-4 border-slate-50 shadow-md">
-                        <span class="font-bold text-slate-600">2</span>
+                        class="absolute -top-5 w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center border-4 border-slate-50 dark:border-slate-900 shadow-md">
+                        <span class="font-bold text-slate-700">2</span>
                     </div>
                     <div
                         class="w-20 h-20 bg-slate-100 rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-slate-500 shadow-inner">
@@ -43,31 +43,31 @@
 
                 {{-- Juara 1 --}}
                 <div
-                    class="order-1 md:order-2 bg-gradient-to-b from-white to-yellow-50 rounded-2xl shadow-xl border-t-4 border-yellow-400 p-8 flex flex-col items-center relative transform scale-105 z-10">
+                    class="order-1 md:order-2 bg-gradient-to-b from-white to-yellow-50 dark:from-slate-800 dark:to-slate-800/95 rounded-2xl shadow-xl border-t-4 border-yellow-400 p-8 flex flex-col items-center relative transform scale-105 z-10">
                     <div class="absolute -top-8">
                         <i class="bi bi-trophy-fill text-5xl text-yellow-400 drop-shadow-md"></i>
                     </div>
                     <div
-                        class="w-24 h-24 bg-yellow-100 rounded-full mb-4 flex items-center justify-center text-3xl font-bold text-yellow-600 shadow-inner mt-4 border-4 border-white">
+                        class="w-24 h-24 bg-yellow-100 rounded-full mb-4 flex items-center justify-center text-3xl font-bold text-yellow-600 shadow-inner mt-4 border-4 border-white dark:border-slate-700">
                         {{ substr($rankings[0]->name, 0, 1) }}
                     </div>
                     <h3 class="font-extrabold text-slate-900 text-lg text-center mb-1">{{ $rankings[0]->name }}</h3>
                     <p class="text-xs text-yellow-600 font-bold uppercase tracking-wider mb-3">Juara Keamanan Digital</p>
                     <div
-                        class="bg-yellow-400 text-white px-6 py-2 rounded-full font-bold text-lg shadow-lg shadow-yellow-200">
+                        class="bg-yellow-400 text-slate-950 px-6 py-2 rounded-full font-extrabold text-lg shadow-lg shadow-yellow-200">
                         {{ number_format($rankings[0]->current_score, 2) }}
                     </div>
                 </div>
 
                 {{-- Juara 3 --}}
                 <div
-                    class="order-3 md:order-3 bg-white rounded-2xl shadow-lg border border-slate-100 p-6 flex flex-col items-center relative transform hover:-translate-y-2 transition-all duration-300">
+                    class="order-3 md:order-3 bg-white rounded-2xl shadow-lg border border-slate-200/90 p-6 flex flex-col items-center relative transform hover:-translate-y-2 transition-all duration-300">
                     <div
-                        class="absolute -top-5 w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center border-4 border-slate-50 shadow-md">
-                        <span class="font-bold text-orange-700">3</span>
+                        class="absolute -top-5 w-10 h-10 bg-orange-100 dark:bg-amber-900/70 rounded-full flex items-center justify-center border-4 border-slate-50 dark:border-slate-900 shadow-md">
+                        <span class="font-bold text-orange-700 dark:text-amber-300">3</span>
                     </div>
                     <div
-                        class="w-20 h-20 bg-orange-50 rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-orange-400 shadow-inner">
+                        class="w-20 h-20 bg-orange-50 dark:bg-amber-950/60 dark:border dark:border-amber-700/40 rounded-full mb-4 flex items-center justify-center text-2xl font-bold text-orange-500 dark:text-amber-300 shadow-inner">
                         {{ substr($rankings[2]->name, 0, 1) }}
                     </div>
                     <h3
