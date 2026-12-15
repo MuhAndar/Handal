@@ -61,33 +61,234 @@
             color: #e2e8f0 !important;
         }
         html.dark main .bg-white,
-        html.dark main .bg-white\/95 {
+        html.dark main .bg-white\/95,
+        html.dark main .bg-white\/90,
+        html.dark main .bg-white\/80,
+        html.dark main .bg-white\/70,
+        html.dark main .bg-white\/60,
+        html.dark main .bg-white\/50,
+        html.dark #handalModalCard {
             background-color: #1e293b !important;
         }
+        html.dark main .border-white\/50 {
+            border-color: #334155 !important;
+        }
+        html.dark main img.bg-white {
+            background-color: #ffffff !important;
+        }
         html.dark main .bg-slate-50,
+        html.dark main .bg-slate-50\/30,
         html.dark main .bg-slate-50\/50,
+        html.dark main .bg-slate-50\/60,
         html.dark main .bg-slate-50\/70,
-        html.dark main .bg-slate-100 {
+        html.dark main .bg-slate-50\/80,
+        html.dark main .bg-slate-100,
+        html.dark main .bg-slate-100\/70,
+        html.dark main .bg-slate-100\/80,
+        html.dark main .bg-gray-50,
+        html.dark main .bg-gray-100 {
             background-color: #0f172a !important;
         }
+        html.dark main .bg-slate-200,
+        html.dark main .bg-slate-200\/50,
+        html.dark main .bg-slate-200\/75 {
+            background-color: #334155 !important;
+        }
+        html.dark main .hover\:bg-slate-50:hover,
+        html.dark main .hover\:bg-slate-50\/30:hover,
+        html.dark main .hover\:bg-slate-50\/50:hover,
+        html.dark main .hover\:bg-slate-50\/60:hover,
+        html.dark main .hover\:bg-slate-50\/70:hover,
+        html.dark main .hover\:bg-slate-50\/80:hover,
+        html.dark main .hover\:bg-slate-50\/90:hover,
+        html.dark main .hover\:bg-slate-100:hover,
+        html.dark main .hover\:bg-slate-200:hover,
+        html.dark #handalModalCard .hover\:bg-slate-100:hover {
+            background-color: rgba(51, 65, 85, 0.55) !important;
+        }
+        html.dark main .border-slate-50,
         html.dark main .border-slate-100,
         html.dark main .border-slate-200,
-        html.dark main .border-slate-200\/80 {
+        html.dark main .border-slate-200\/80,
+        html.dark main .border-slate-300,
+        html.dark #handalModalCard,
+        html.dark #handalModalCard .border-slate-100,
+        html.dark #handalModalCard .border-slate-200,
+        html.dark main .divide-slate-50 > :not([hidden]) ~ :not([hidden]),
+        html.dark main .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+        html.dark main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
             border-color: #334155 !important;
         }
         html.dark main .text-slate-900,
-        html.dark main .text-slate-800 {
+        html.dark main .text-slate-800,
+        html.dark #handalModalCard .text-slate-800 {
             color: #f8fafc !important;
         }
         html.dark main .text-slate-700 {
             color: #e2e8f0 !important;
         }
-        html.dark main .text-slate-600 {
+        html.dark main .text-slate-600,
+        html.dark #handalModalCard .text-slate-600 {
             color: #cbd5e1 !important;
         }
         html.dark main .text-slate-500,
         html.dark main .text-slate-400 {
             color: #94a3b8 !important;
+        }
+        html.dark main .bg-blue-50,
+        html.dark main .bg-blue-50\/20,
+        html.dark main .bg-blue-50\/50,
+        html.dark main .bg-blue-50\/60,
+        html.dark main .bg-blue-50\/70,
+        html.dark main .bg-blue-50\/80,
+        html.dark main .bg-blue-100 {
+            background-color: rgba(37, 99, 235, 0.18) !important;
+        }
+        html.dark main .hover\:bg-blue-50:hover,
+        html.dark main .hover\:bg-blue-100:hover {
+            background-color: rgba(37, 99, 235, 0.28) !important;
+        }
+        html.dark main .border-blue-100,
+        html.dark main .border-blue-200 {
+            border-color: rgba(59, 130, 246, 0.35) !important;
+        }
+        html.dark main .text-blue-600,
+        html.dark main .text-blue-700,
+        html.dark main .text-blue-800,
+        html.dark main .text-blue-900 {
+            color: #93c5fd !important;
+        }
+        html.dark main .bg-indigo-50,
+        html.dark main .bg-indigo-50\/30,
+        html.dark main .bg-indigo-50\/50,
+        html.dark main .bg-indigo-50\/70,
+        html.dark main .bg-indigo-100 {
+            background-color: rgba(99, 102, 241, 0.18) !important;
+        }
+        html.dark main .hover\:bg-indigo-100:hover {
+            background-color: rgba(99, 102, 241, 0.28) !important;
+        }
+        html.dark main .border-indigo-100,
+        html.dark main .border-indigo-200 {
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+        html.dark main .text-indigo-600,
+        html.dark main .text-indigo-700,
+        html.dark main .text-indigo-800,
+        html.dark main .text-indigo-900 {
+            color: #a5b4fc !important;
+        }
+        html.dark main .bg-emerald-50,
+        html.dark main .bg-emerald-50\/50,
+        html.dark main .bg-emerald-50\/70,
+        html.dark main .bg-emerald-100,
+        html.dark main .bg-emerald-200\/60,
+        html.dark main .bg-green-50,
+        html.dark main .bg-green-100,
+        html.dark main .bg-teal-50 {
+            background-color: rgba(16, 185, 129, 0.16) !important;
+        }
+        html.dark main .hover\:bg-emerald-100:hover {
+            background-color: rgba(16, 185, 129, 0.26) !important;
+        }
+        html.dark main .border-emerald-100,
+        html.dark main .border-emerald-200,
+        html.dark main .border-green-200 {
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        html.dark main .text-emerald-600,
+        html.dark main .text-emerald-700,
+        html.dark main .text-emerald-800,
+        html.dark main .text-green-700 {
+            color: #6ee7b7 !important;
+        }
+        html.dark main .bg-amber-50,
+        html.dark main .bg-amber-50\/20,
+        html.dark main .bg-amber-50\/30,
+        html.dark main .bg-amber-50\/40,
+        html.dark main .bg-amber-50\/60,
+        html.dark main .bg-amber-50\/80,
+        html.dark main .bg-amber-100,
+        html.dark main .bg-orange-50,
+        html.dark main .bg-orange-100,
+        html.dark main .bg-yellow-50,
+        html.dark main .bg-yellow-100 {
+            background-color: rgba(245, 158, 11, 0.16) !important;
+        }
+        html.dark main .hover\:bg-amber-100:hover,
+        html.dark main .hover\:bg-orange-100:hover {
+            background-color: rgba(245, 158, 11, 0.26) !important;
+        }
+        html.dark main .border-amber-100,
+        html.dark main .border-amber-200,
+        html.dark main .border-amber-200\/80,
+        html.dark main .border-orange-200,
+        html.dark main .border-yellow-200 {
+            border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+        html.dark main .text-amber-600,
+        html.dark main .text-amber-700,
+        html.dark main .text-amber-800,
+        html.dark main .text-amber-900:not(.bg-amber-400),
+        html.dark main .text-orange-600,
+        html.dark main .text-orange-700,
+        html.dark main .text-yellow-700 {
+            color: #fcd34d !important;
+        }
+        html.dark main .bg-red-50,
+        html.dark main .bg-red-100,
+        html.dark main .bg-rose-50,
+        html.dark main .bg-rose-100 {
+            background-color: rgba(244, 63, 94, 0.16) !important;
+        }
+        html.dark main .hover\:bg-red-100:hover,
+        html.dark main .hover\:bg-rose-100:hover {
+            background-color: rgba(244, 63, 94, 0.26) !important;
+        }
+        html.dark main .border-red-100,
+        html.dark main .border-red-200,
+        html.dark main .border-rose-100,
+        html.dark main .border-rose-200 {
+            border-color: rgba(244, 63, 94, 0.35) !important;
+        }
+        html.dark main .text-red-600,
+        html.dark main .text-red-700,
+        html.dark main .text-red-800,
+        html.dark main .text-rose-600,
+        html.dark main .text-rose-700,
+        html.dark main .text-rose-800 {
+            color: #fda4af !important;
+        }
+        html.dark main .bg-purple-50,
+        html.dark main .bg-purple-100 {
+            background-color: rgba(168, 85, 247, 0.16) !important;
+        }
+        html.dark main .border-purple-200 {
+            border-color: rgba(168, 85, 247, 0.35) !important;
+        }
+        html.dark main .text-purple-700 {
+            color: #d8b4fe !important;
+        }
+        html.dark main .shadow-slate-200,
+        html.dark main .shadow-slate-200\/50,
+        html.dark main .shadow-slate-300\/40 {
+            --tw-shadow-color: rgba(2, 6, 23, 0.65) !important;
+        }
+        html.dark main .shadow-indigo-200,
+        html.dark main .shadow-blue-200,
+        html.dark main .shadow-emerald-200,
+        html.dark main .shadow-amber-200,
+        html.dark main .shadow-rose-200 {
+            --tw-shadow-color: rgba(2, 6, 23, 0.55) !important;
+        }
+        html.dark main .from-blue-50,
+        html.dark main .from-indigo-50,
+        html.dark main .from-emerald-50,
+        html.dark main .from-amber-50,
+        html.dark main .from-rose-50,
+        html.dark main .from-slate-50 {
+            background-image: none !important;
+            background-color: #1e293b !important;
         }
         html.dark main input:not([type="radio"]):not([type="checkbox"]),
         html.dark main select,
@@ -230,23 +431,16 @@
         </nav>
 
         <div class="p-3.5 border-t border-slate-800 bg-slate-900/50 space-y-3">
-            <div class="grid grid-cols-3 gap-1.5">
+            <div class="flex items-center gap-2">
                 <a href="{{ route('landing') }}" target="_blank"
-                    class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors border border-slate-700/60" title="Beranda">
+                    class="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors border border-slate-700/60" title="Buka Halaman Utama">
                     <i class="bi bi-box-arrow-up-right text-blue-400"></i>
-                    <span>Web</span>
-                </a>
-                <a href="{{ route('ranking.page') }}" target="_blank"
-                    class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors border border-slate-700/60" title="Leaderboard">
-                    <i class="bi bi-trophy-fill text-amber-400"></i>
-                    <span>Rank</span>
+                    <span>Beranda</span>
                 </a>
                 <button type="button" onclick="toggleHandalTheme(event)"
-                    class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors border border-slate-700/60" title="Ganti Tema Gelap / Terang">
+                    class="flex items-center justify-center px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white text-xs transition-colors border border-slate-700/60" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema Gelap / Terang">
                     <i class="bi bi-moon-stars-fill dark:hidden text-indigo-300"></i>
                     <i class="bi bi-sun-fill hidden dark:inline text-amber-300"></i>
-                    <span class="dark:hidden">Gelap</span>
-                    <span class="hidden dark:inline">Terang</span>
                 </button>
             </div>
 

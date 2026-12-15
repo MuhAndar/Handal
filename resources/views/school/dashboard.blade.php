@@ -643,7 +643,7 @@
                                 <td class="px-8 py-5 align-middle text-right">
                                     @if (in_array($history->status, ['submitted', 'verified', 'approved']))
                                         <a href="{{ route('school.survey.result', $history->id) }}"
-                                            class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-500 text-xs font-bold hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all shadow-sm group-hover:shadow-md gap-2">
+                                            class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs font-bold hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all shadow-sm group-hover:shadow-md gap-2">
                                             <i class="bi bi-eye-fill"></i> Detail
                                         </a>
                                     @elseif($history->status == 'draft' && $history->year == date('Y'))

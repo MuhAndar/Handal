@@ -47,25 +47,68 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                    <div class="md:col-span-4 space-y-3">
-                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">Logo Saat Ini</label>
-                        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center min-h-[110px]">
-                            <img src="{{ asset($footer['logo_path']) }}" alt="Footer Logo" class="h-16 w-auto object-contain">
+                <div class="space-y-2">
+                    <div class="hidden md:grid md:grid-cols-12 gap-6">
+                        <div class="md:col-span-4">
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">Logo Saat Ini</label>
                         </div>
-                        <input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp,.svg"
-                            class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                        <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-                            <input type="checkbox" name="reset_logo" value="1" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-                            <span>Kembalikan ke logo default HANDAL</span>
-                        </label>
+                        <div class="md:col-span-8">
+                            <label for="description" class="block text-xs font-bold text-slate-600 uppercase tracking-wider">Deskripsi Singkat</label>
+                        </div>
                     </div>
 
-                    <div class="md:col-span-8">
-                        <label for="description" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Deskripsi Singkat</label>
-                        <textarea id="description" name="description" rows="4" required
-                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">{{ old('description', $footer['description']) }}</textarea>
-                        <p class="text-[11px] text-slate-400 mt-1">Maksimal 500 karakter.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                        <div class="md:col-span-4 flex flex-col gap-3">
+                            <label class="md:hidden block text-xs font-bold text-slate-600 uppercase tracking-wider">Logo Saat Ini</label>
+                            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center min-h-[110px]">
+                                <img id="footerLogoPreview" src="{{ asset($footer['logo_path']) }}" alt="Footer Logo" class="h-16 w-auto object-contain">
+                            </div>
+                            <input type="file" id="logoFileInput" name="logo" accept=".png,.jpg,.jpeg,.webp,.svg"
+                                onchange="previewUploadedLogo(this)"
+                                class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                            <input type="hidden" id="selectedLogoPath" name="selected_logo_path" value="{{ $footer['logo_path'] }}">
+                        </div>
+
+                        <div class="md:col-span-8 flex flex-col">
+                            <label for="description" class="md:hidden block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Deskripsi Singkat</label>
+                            <textarea id="description" name="description" required
+                                class="w-full flex-1 min-h-[150px] rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 resize-none">{{ old('description', $footer['description']) }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-1">
+                        <div class="md:col-span-4 relative" id="logoVersionDropdownWrapper">
+                            <button type="button" onclick="toggleLogoVersionDropdown()"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer">
+                                <i class="bi bi-clock-history"></i>
+                                <span>Riwayat versi logo</span>
+                                <i id="logoVersionChevron" class="bi bi-chevron-down text-[10px] transition-transform duration-150"></i>
+                            </button>
+
+                            <div id="logoVersionDropdown"
+                                class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-30">
+                                @foreach ($logoVersions as $ver)
+                                    @php $isCurrent = ($footer['logo_path'] === $ver['path']); @endphp
+                                    <button type="button"
+                                        data-path="{{ $ver['path'] }}"
+                                        data-url="{{ asset($ver['path']) }}"
+                                        @if ($isCurrent) disabled @endif
+                                        onclick="selectLogoVersion(this)"
+                                        class="logo-version-btn w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between gap-2 transition-colors
+                                        {{ $isCurrent
+                                            ? 'text-slate-400 cursor-not-allowed bg-slate-50/50'
+                                            : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer' }}">
+                                        <span>{{ $ver['label'] }}</span>
+                                        @if ($isCurrent)
+                                            <span class="text-[10px] font-semibold text-slate-400">(Digunakan)</span>
+                                        @endif
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="md:col-span-8">
+                            <p class="text-[11px] text-slate-400">Maksimal 500 karakter.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -200,5 +243,47 @@
             `;
             container.appendChild(row);
         }
+
+        function toggleLogoVersionDropdown() {
+            const dropdown = document.getElementById('logoVersionDropdown');
+            const chevron = document.getElementById('logoVersionChevron');
+            dropdown.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function selectLogoVersion(btn) {
+            if (btn.disabled) return;
+            document.getElementById('selectedLogoPath').value = btn.dataset.path;
+            document.getElementById('logoFileInput').value = '';
+            document.getElementById('footerLogoPreview').src = btn.dataset.url;
+
+            document.querySelectorAll('.logo-version-btn').forEach(el => {
+                el.classList.remove('bg-blue-50', 'text-blue-700', 'font-bold');
+            });
+            btn.classList.add('bg-blue-50', 'text-blue-700', 'font-bold');
+            document.getElementById('logoVersionDropdown').classList.add('hidden');
+            document.getElementById('logoVersionChevron').classList.remove('rotate-180');
+        }
+
+        function previewUploadedLogo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('footerLogoPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+                document.querySelectorAll('.logo-version-btn').forEach(el => {
+                    el.classList.remove('bg-blue-50', 'text-blue-700', 'font-bold');
+                });
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('logoVersionDropdownWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('logoVersionDropdown').classList.add('hidden');
+                document.getElementById('logoVersionChevron').classList.remove('rotate-180');
+            }
+        });
     </script>
 @endsection

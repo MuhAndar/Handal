@@ -14,7 +14,7 @@
                 <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
                     <i class="bi bi-calendar-day-fill"></i>
                 </div>
-                <span class="font-bold text-slate-700">{{ \Carbon\Carbon::now()->isoFormat('dddd, D MMMM Y') }}</span>
+                <span class="font-bold text-slate-700">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</span>
             </div>
         </div>
 

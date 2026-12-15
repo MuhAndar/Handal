@@ -12,7 +12,8 @@ class FooterSettingController extends Controller
     public function edit()
     {
         $footer = FooterSetting::current();
-        return view('admin.footer.edit', compact('footer'));
+        $logoVersions = $this->getLogoVersions();
+        return view('admin.footer.edit', compact('footer', 'logoVersions'));
     }
 
     public function update(Request $request)
@@ -20,6 +21,7 @@ class FooterSettingController extends Controller
         $validated = $request->validate([
             'logo' => 'nullable|image|mimes:png,jpg,jpeg,webp,svg|max:2048',
             'reset_logo' => 'nullable|boolean',
+            'selected_logo_path' => 'nullable|string|max:255',
             'description' => 'required|string|max:500',
             'contact_institution' => 'required|string|max:150',
             'contact_address' => 'required|string|max:255',
@@ -36,6 +38,7 @@ class FooterSettingController extends Controller
 
         $setting = FooterSetting::first() ?? new FooterSetting();
         $defaults = FooterSetting::defaults();
+        $allowedLogoPaths = collect($this->getLogoVersions())->pluck('path')->all();
 
         if ($request->boolean('reset_logo')) {
             $setting->logo_path = $defaults['logo_path'];
@@ -48,6 +51,8 @@ class FooterSettingController extends Controller
             $filename = 'footer-logo-' . time() . '.' . $file->getClientOriginalExtension();
             $file->move($dir, $filename);
             $setting->logo_path = 'uploads/footer/' . $filename;
+        } elseif ($request->filled('selected_logo_path') && in_array($request->input('selected_logo_path'), $allowedLogoPaths, true)) {
+            $setting->logo_path = $request->input('selected_logo_path');
         } elseif (empty($setting->logo_path)) {
             $setting->logo_path = $defaults['logo_path'];
         }
@@ -81,5 +86,34 @@ class FooterSettingController extends Controller
 
         return redirect()->route('admin.footer.edit')
             ->with('success', 'Pengaturan footer berhasil diperbarui.');
+    }
+
+    private function getLogoVersions(): array
+    {
+        $defaults = FooterSetting::defaults();
+        $versions = [
+            [
+                'version' => 1,
+                'label' => 'Versi 1 (Default)',
+                'path' => $defaults['logo_path'],
+            ],
+        ];
+
+        $dir = public_path('uploads/footer');
+        if (File::isDirectory($dir)) {
+            $files = collect(File::files($dir))
+                ->sortBy(fn ($f) => $f->getMTime())
+                ->values();
+
+            foreach ($files as $idx => $file) {
+                $versions[] = [
+                    'version' => $idx + 2,
+                    'label' => 'Versi ' . ($idx + 2),
+                    'path' => 'uploads/footer/' . $file->getFilename(),
+                ];
+            }
+        }
+
+        return $versions;
     }
 }

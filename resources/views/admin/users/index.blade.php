@@ -148,7 +148,7 @@
                                     {{ $u->created_at ? $u->created_at->format('d M Y') : '-' }}
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
+                                    <div class="inline-grid grid-cols-2 gap-1.5 w-[212px]">
                                         @if ($u->school)
                                             <button type="button"
                                                 onclick="openSchoolDetailModal({{ Js::from([
@@ -161,27 +161,27 @@
                                                     'email' => $u->email,
                                                 ]) }})"
                                                 title="Detail Sekolah"
-                                                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-colors inline-flex items-center gap-1">
+                                                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] border border-slate-200 transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap">
                                                 <i class="bi bi-building"></i> Detail
                                             </button>
                                         @endif
 
-                                        <form action="{{ route('admin.users.reset_password', $u->id) }}" method="POST" class="inline"
+                                        <form action="{{ route('admin.users.reset_password', $u->id) }}" method="POST" class="w-full"
                                             onsubmit="event.preventDefault(); handalConfirmForm(this, 'Buat password baru secara acak untuk {{ addslashes($u->name) }}? Password lama tidak akan berlaku lagi.', 'Reset Password Pengguna?', 'warning');">
                                             @csrf
                                             <button type="submit" title="Generate Password Baru"
-                                                class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs border border-blue-200 transition-colors inline-flex items-center gap-1">
+                                                class="w-full px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] border border-blue-200 transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap">
                                                 <i class="bi bi-key-fill"></i> Reset PW
                                             </button>
                                         </form>
 
                                         @if ($u->id !== Auth::id())
-                                            <form action="{{ route('admin.users.toggle_status', $u->id) }}" method="POST" class="inline"
+                                            <form action="{{ route('admin.users.toggle_status', $u->id) }}" method="POST" class="w-full"
                                                 onsubmit="event.preventDefault(); handalConfirmForm(this, '{{ $u->status === 'active' ? 'Nonaktifkan' : 'Aktifkan kembali' }} akun {{ addslashes($u->name) }}?', 'Ubah Status Akun?', '{{ $u->status === 'active' ? 'warning' : 'info' }}');">
                                                 @csrf
                                                 <button type="submit"
                                                     title="{{ $u->status === 'active' ? 'Nonaktifkan Akun' : 'Aktifkan Akun' }}"
-                                                    class="px-2.5 py-1.5 rounded-lg font-bold text-xs border transition-colors inline-flex items-center gap-1
+                                                    class="w-full px-2.5 py-1.5 rounded-lg font-bold text-[11px] border transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap
                                                     {{ $u->status === 'active'
                                                         ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200'
                                                         : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200' }}">
@@ -190,12 +190,12 @@
                                                 </button>
                                             </form>
 
-                                            <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" class="inline"
+                                            <form action="{{ route('admin.users.destroy', $u->id) }}" method="POST" class="w-full"
                                                 onsubmit="event.preventDefault(); handalConfirmForm(this, 'Hapus permanen akun {{ addslashes($u->name) }} beserta seluruh data terkait? Tindakan ini tidak dapat dibatalkan.', 'Hapus Pengguna?', 'danger');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" title="Hapus Pengguna"
-                                                    class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 transition-colors inline-flex items-center gap-1">
+                                                    class="w-full px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200 transition-colors inline-flex items-center justify-center gap-1 whitespace-nowrap">
                                                     <i class="bi bi-trash3-fill"></i> Hapus
                                                 </button>
                                             </form>

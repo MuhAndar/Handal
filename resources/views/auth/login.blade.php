@@ -8,9 +8,9 @@
         {{-- BAGIAN KIRI: BRANDING & VISUAL --}}
         <div class="hidden lg:flex lg:w-1/2 relative z-10 overflow-hidden group bg-blue-900">
             <img src="{{ asset('img/SAMPUL FINAL XTRA COLOR 2.jpg') }}"
-                class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay transition-transform duration-[20s] group-hover:scale-110"
+                class="absolute inset-0 w-full h-full object-cover object-[22%_center] opacity-30 mix-blend-luminosity transition-transform duration-[20s] group-hover:scale-105"
                 alt="Background Sekolah">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 opacity-90"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-950/90 via-blue-900/85 to-blue-950/95"></div>
 
             <div class="absolute inset-0 opacity-10"
                 style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 30px 30px;">
@@ -22,7 +22,7 @@
 
                 <div class="flex items-center gap-3 opacity-90">
                     <div class="w-1 h-8 bg-blue-400 rounded-full"></div>
-                    <span class="text-sm font-bold tracking-widest uppercase">Handal Security</span>
+                    <span class="text-sm font-bold tracking-widest uppercase">Handal</span>
                 </div>
 
                 <div>
@@ -32,8 +32,7 @@
                     </h2>
                     <div class="h-1.5 w-24 bg-blue-500 rounded-full mb-6"></div>
                     <p class="text-blue-100 text-lg leading-relaxed max-w-md font-light">
-                        Sistem terintegrasi untuk menciptakan ekosistem pendidikan yang aman, nyaman, dan terverifikasi
-                        standar nasional.
+                        Mari bergerak bersama Mendorong Inovasi, Mencetak Sekolah Aman &amp; Unggul Digital.
                     </p>
                 </div>
 
@@ -41,11 +40,7 @@
                     <div class="text-xs text-blue-200">
                         &copy; 2026 BBLSDM Komdigi Makassar
                     </div>
-                    <div class="flex gap-2">
-                        <span class="w-8 h-1.5 rounded-full bg-blue-400"></span>
-                        <span class="w-2 h-1.5 rounded-full bg-blue-400/30"></span>
-                        <span class="w-2 h-1.5 rounded-full bg-blue-400/30"></span>
-                    </div>
+                    <div class="w-12 h-1.5 rounded-full bg-gradient-to-r from-blue-400 to-blue-400/20"></div>
                 </div>
             </div>
         </div>
@@ -62,7 +57,7 @@
                         src="{{ asset('img/logo_handal_shield_transparent.png') }}" alt="Handal Logo">
                     <h2 class="text-3xl font-black text-slate-800 tracking-tight">Selamat Datang</h2>
                     <p class="mt-2 text-sm text-slate-500 font-medium">
-                        Masuk ke panel admin sekolah.
+                        Silakan masuk sesuai dengan akun yang didaftarkan
                     </p>
                 </div>
 

@@ -100,8 +100,8 @@
         </div>
         <div class="hidden lg:block absolute top-20 left-24 -z-10 animate-[bounce_4s_infinite]">
             <div
-                class="w-16 h-16 bg-white/50 backdrop-blur-md rounded-2xl border border-white/50 shadow-sm flex items-center justify-center transform -rotate-12">
-                <i class="bi bi-shield-lock text-3xl text-blue-500"></i>
+                class="w-16 h-16 bg-white/50 dark:bg-slate-800/75 backdrop-blur-md rounded-2xl border border-white/50 dark:border-blue-500/30 shadow-sm flex items-center justify-center transform -rotate-12">
+                <i class="bi bi-shield-lock text-3xl text-blue-500 dark:text-blue-400"></i>
             </div>
         </div>
 
